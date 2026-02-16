@@ -1,73 +1,33 @@
-// 游戏入口
-import './styles/main.css';
-import { Game } from './core/Game';
-import { eventBus } from './core/EventBus';
-import { TitleScene } from './scenes/TitleScene';
-import { BattleScene } from './scenes/BattleScene';
-import { IntermissionScene } from './scenes/IntermissionScene';
+// 游戏入口 — 新架构 Phase 3
+import "./styles/main.css";
+import { GameApp } from "./core/GameApp";
+
+// 画面导入
+import { TitleScreen } from "./screens/TitleScreen";
+import { LobbyScreen } from "./screens/LobbyScreen";
+import { MapScreen } from "./screens/MapScreen";
+import { BattleScreen } from "./screens/BattleScreen";
+import { ResultScreen } from "./screens/ResultScreen";
+import { CharacterScreen } from "./screens/CharacterScreen";
+import { GachaScreen } from "./screens/GachaScreen";
+import { TeamScreen } from "./screens/TeamScreen";
 
 async function bootstrap() {
-  const game = Game.getInstance();
-  await game.init();
+  const app = GameApp.instance;
+  await app.init();
 
-  let currentStage = 0;
+  // 注册所有画面
+  app.scenes.register("title", () => new TitleScreen());
+  app.scenes.register("lobby", () => new LobbyScreen());
+  app.scenes.register("map", () => new MapScreen());
+  app.scenes.register("battle", () => new BattleScreen());
+  app.scenes.register("result", () => new ResultScreen());
+  app.scenes.register("character", () => new CharacterScreen());
+  app.scenes.register("gacha", () => new GachaScreen());
+  app.scenes.register("team", () => new TeamScreen());
 
-  // 注册场景
-  game.sceneManager.register('title', () => new TitleScene());
-  game.sceneManager.register('battle-soldiers', () => new BattleScene('soldiers'));
-  game.sceneManager.register('battle-boss', () => new BattleScene('boss'));
-
-  // 事件路由
-  eventBus.on('start-game', async () => {
-    currentStage = 1;
-    await game.sceneManager.switchTo('battle-soldiers');
-  });
-
-  window.addEventListener('battle-end', async (e) => {
-    const result = (e as CustomEvent).detail;
-
-    if (result === 'defeat') {
-      if (currentStage === 1) await game.sceneManager.switchTo('battle-soldiers');
-      else if (currentStage === 2) await game.sceneManager.switchTo('battle-boss');
-      return;
-    }
-
-    // 胜利
-    if (currentStage === 1) {
-      currentStage = 2;
-      game.sceneManager.register('intermission-1', () =>
-        new IntermissionScene(
-          '魔族巡逻队已被击败',
-          '前方感应到强大的魔力反应...\n那是魔族将军阿乌拉！',
-          '迎战 Boss',
-          'go-boss'
-        )
-      );
-      await game.sceneManager.switchTo('intermission-1');
-    } else if (currentStage === 2) {
-      game.sceneManager.register('intermission-2', () =>
-        new IntermissionScene(
-          '🎊 恭喜通关！',
-          '芙莉蓮一行成功击败了魔族将军阿乌拉。\n旅途还在继续...',
-          '返回标题',
-          'back-title'
-        )
-      );
-      await game.sceneManager.switchTo('intermission-2');
-    }
-  });
-
-  eventBus.on('go-boss', async () => {
-    await game.sceneManager.switchTo('battle-boss');
-  });
-
-  eventBus.on('back-title', async () => {
-    currentStage = 0;
-    await game.sceneManager.switchTo('title');
-  });
-
-  // 启动标题场景
-  await game.sceneManager.switchTo('title');
+  // 启动标题画面
+  await app.scenes.switchTo("title", { type: "fade", duration: 0.6 });
 }
 
 bootstrap().catch(console.error);

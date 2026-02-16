@@ -1,10 +1,12 @@
 // 战斗场景 — 连接 BattleManager + BattleRenderer + BattleHUD
 import { Game } from "../core/Game";
+import { eventBus } from "../core/EventBus";
 import { BattleManager } from "../battle/BattleManager";
 import { BattleRenderer } from "../rendering/BattleRenderer";
 import { BattleHUD } from "../ui/BattleHUD";
-import { PARTY_MEMBERS } from "../data/characters";
 import { ENEMY_GROUPS } from "../data/enemies";
+import { GameState } from "../core/GameState";
+import { AudioManager } from "../core/AudioManager";
 import type { Scene, EnemyGroupDef } from "../data/types";
 
 export class BattleScene implements Scene {
@@ -24,8 +26,12 @@ export class BattleScene implements Scene {
   async init(): Promise<void> {
     const group: EnemyGroupDef = ENEMY_GROUPS[this.groupId];
 
+    // 使用 GameState 的等级缩放队伍
+    const gameState = GameState.getInstance();
+    const party = gameState.getScaledParty();
+
     // 创建战斗管理器
-    this.battle = new BattleManager(PARTY_MEMBERS, group, () => {
+    this.battle = new BattleManager(party, group, () => {
       this.hud?.render();
       this.renderer?.updateAllBars();
     });
@@ -57,8 +63,29 @@ export class BattleScene implements Scene {
     this.renderer.setBackground(group.background);
     this.renderer.setupUnits(this.battle.party, this.battle.enemies);
 
-    // 注册动画回调
+    // 注册动画回调（含音效）
+    const audio = AudioManager.getInstance();
     this.battle.onAnimation = async (type, data) => {
+      // 播放对应音效
+      if (type === "physicalAttack" || type === "physicalSkill") {
+        audio.playSe(data.isCritical ? "critical" : "attack_physical");
+      } else if (type === "magicalAttack" || type === "magicalSkill") {
+        audio.playSe(data.isCritical ? "critical" : "attack_magical");
+      } else if (type === "aoeAttack") {
+        audio.playSe("skill_cast");
+      } else if (type === "heal") {
+        audio.playSe("heal");
+      } else if (type === "buff") {
+        audio.playSe("buff");
+      } else if (type === "debuff") {
+        audio.playSe("debuff");
+      } else if (type === "death") {
+        audio.playSe("death");
+      } else if (type === "defend") {
+        audio.playSe("defend");
+      } else if (type === "ultimateCutIn") {
+        audio.playSe("ultimate");
+      }
       await this.renderer.handleAnimationEvent(type, data);
     };
 
@@ -66,17 +93,15 @@ export class BattleScene implements Scene {
     this.hud = new BattleHUD(this.battle);
 
     // 监听目标选择事件
-    window.addEventListener(
-      "enable-target-select",
-      this.onEnableTargetSelect as EventListener,
-    );
-    window.addEventListener(
-      "disable-target-select",
-      this.onDisableTargetSelect as EventListener,
-    );
+    eventBus.on("enable-target-select", this.onEnableTargetSelect);
+    eventBus.on("disable-target-select", this.onDisableTargetSelect);
 
     // 初始渲染
     this.hud.render();
+
+    // 播放战斗 BGM
+    const isBoss = group.enemies.some((e) => e.isBoss);
+    audio.playBgm(isBoss ? "boss" : "battle");
 
     // 启动战斗
     await this.battle.start();
@@ -87,8 +112,9 @@ export class BattleScene implements Scene {
   }
 
   // 启用目标选择：让敌方精灵变为可点击
-  private onEnableTargetSelect = (e: Event): void => {
-    const callback = (e as CustomEvent).detail as (targetId: string) => void;
+  private onEnableTargetSelect = (
+    callback: (targetId: string) => void,
+  ): void => {
     this.targetSelectCallback = callback;
     this.renderer.highlightEnemies(true);
 
@@ -123,14 +149,8 @@ export class BattleScene implements Scene {
   };
 
   destroy(): void {
-    window.removeEventListener(
-      "enable-target-select",
-      this.onEnableTargetSelect as EventListener,
-    );
-    window.removeEventListener(
-      "disable-target-select",
-      this.onDisableTargetSelect as EventListener,
-    );
+    eventBus.off("enable-target-select", this.onEnableTargetSelect);
+    eventBus.off("disable-target-select", this.onDisableTargetSelect);
     this.renderer?.destroy();
     this.hud?.destroy();
   }

@@ -1,0 +1,237 @@
+{
+  "chapters": [
+    {
+      "id": "chapter_1",
+      "name": "第一章：启程",
+      "description": "芙莉蓮一行从中央都市出发，前往北方大陆",
+      "stages": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6"]
+    },
+    {
+      "id": "chapter_2",
+      "name": "第二章：魔族领地",
+      "description": "深入魔族领地，遭遇更加强大的敌人",
+      "stages": ["2-1", "2-2", "2-3", "2-4", "2-5", "2-6"],
+      "unlockCondition": "通关 1-6"
+    }
+  ],
+  "stages": {
+    "1-1": {
+      "id": "1-1",
+      "name": "森林小径",
+      "chapter": 1,
+      "stageIndex": 1,
+      "description": "前往北方的必经之路，偶遇魔族巡逻队",
+      "difficulty": "normal",
+      "enemyGroupId": "soldiers",
+      "staminaCost": 6,
+      "recommendedLevel": 1,
+      "rewards": { "exp": 50, "gold": 80, "drops": [
+        { "itemId": "demon_shard", "chance": 80, "minCount": 1, "maxCount": 2 },
+        { "itemId": "potion_hp", "chance": 30, "minCount": 1, "maxCount": 1 }
+      ]},
+      "firstClearRewards": { "diamonds": 30 },
+      "dialogueBefore": "prologue",
+      "dialogueAfter": "after_1_1"
+    },
+    "1-2": {
+      "id": "1-2",
+      "name": "废弃村庄",
+      "chapter": 1,
+      "stageIndex": 2,
+      "description": "被魔族占据的村庄，需要清除残余魔族",
+      "difficulty": "normal",
+      "enemyGroupId": "soldiers",
+      "staminaCost": 6,
+      "recommendedLevel": 2,
+      "rewards": { "exp": 60, "gold": 100, "drops": [
+        { "itemId": "demon_shard", "chance": 85, "minCount": 1, "maxCount": 3 },
+        { "itemId": "potion_hp", "chance": 35, "minCount": 1, "maxCount": 1 }
+      ]},
+      "firstClearRewards": { "diamonds": 30 },
+      "prerequisite": "1-1"
+    },
+    "1-3": {
+      "id": "1-3",
+      "name": "山间营地",
+      "chapter": 1,
+      "stageIndex": 3,
+      "description": "魔族在山间设立的前线营地",
+      "difficulty": "normal",
+      "enemyGroupId": "soldiers_hard",
+      "staminaCost": 8,
+      "recommendedLevel": 3,
+      "rewards": { "exp": 80, "gold": 120, "drops": [
+        { "itemId": "demon_shard", "chance": 90, "minCount": 2, "maxCount": 4 },
+        { "itemId": "potion_hp", "chance": 40, "minCount": 1, "maxCount": 1 },
+        { "itemId": "potion_mp", "chance": 30, "minCount": 1, "maxCount": 1 }
+      ]},
+      "firstClearRewards": { "diamonds": 30 },
+      "prerequisite": "1-2"
+    },
+    "1-4": {
+      "id": "1-4",
+      "name": "暗影峡谷",
+      "chapter": 1,
+      "stageIndex": 4,
+      "description": "充满黑暗魔力的峡谷，能见度极低",
+      "difficulty": "normal",
+      "enemyGroupId": "soldiers_hard",
+      "staminaCost": 8,
+      "recommendedLevel": 4,
+      "rewards": { "exp": 100, "gold": 150, "drops": [
+        { "itemId": "demon_shard", "chance": 90, "minCount": 2, "maxCount": 4 },
+        { "itemId": "potion_hp_large", "chance": 25, "minCount": 1, "maxCount": 1 },
+        { "itemId": "staff_basic", "chance": 15, "minCount": 1, "maxCount": 1 }
+      ]},
+      "firstClearRewards": { "diamonds": 30, "itemId": "robe_basic", "itemCount": 1 },
+      "prerequisite": "1-3"
+    },
+    "1-5": {
+      "id": "1-5",
+      "name": "城堡外墙",
+      "chapter": 1,
+      "stageIndex": 5,
+      "description": "接近阿乌拉的城堡，守卫越来越强",
+      "difficulty": "normal",
+      "enemyGroupId": "soldiers_hard",
+      "staminaCost": 10,
+      "recommendedLevel": 5,
+      "rewards": { "exp": 120, "gold": 180, "drops": [
+        { "itemId": "demon_shard", "chance": 100, "minCount": 3, "maxCount": 5 },
+        { "itemId": "potion_hp_large", "chance": 35, "minCount": 1, "maxCount": 1 },
+        { "itemId": "ring_mana", "chance": 12, "minCount": 1, "maxCount": 1 }
+      ]},
+      "firstClearRewards": { "diamonds": 50 },
+      "prerequisite": "1-4",
+      "dialogueBefore": "before_boss"
+    },
+    "1-6": {
+      "id": "1-6",
+      "name": "阿乌拉的王座",
+      "chapter": 1,
+      "stageIndex": 6,
+      "description": "与魔族将军阿乌拉的决战",
+      "difficulty": "normal",
+      "enemyGroupId": "boss_aura",
+      "staminaCost": 12,
+      "recommendedLevel": 6,
+      "rewards": { "exp": 200, "gold": 300, "drops": [
+        { "itemId": "demon_shard", "chance": 100, "minCount": 5, "maxCount": 8 },
+        { "itemId": "potion_hp_large", "chance": 60, "minCount": 1, "maxCount": 2 },
+        { "itemId": "amulet_crit", "chance": 20, "minCount": 1, "maxCount": 1 },
+        { "itemId": "pendant_himmel", "chance": 5, "minCount": 1, "maxCount": 1 }
+      ]},
+      "firstClearRewards": { "diamonds": 100, "itemId": "staff_zoltraak", "itemCount": 1 },
+      "prerequisite": "1-5",
+      "dialogueBefore": "before_aura",
+      "dialogueAfter": "after_aura"
+    },
+    "2-1": {
+      "id": "2-1",
+      "name": "北方荒野",
+      "chapter": 2,
+      "stageIndex": 1,
+      "description": "严寒的北方大陆，魔族残党四处游荡",
+      "difficulty": "normal",
+      "enemyGroupId": "soldiers_hard",
+      "staminaCost": 10,
+      "recommendedLevel": 7,
+      "rewards": { "exp": 150, "gold": 200, "drops": [
+        { "itemId": "demon_shard", "chance": 100, "minCount": 3, "maxCount": 5 },
+        { "itemId": "potion_hp_large", "chance": 40, "minCount": 1, "maxCount": 1 }
+      ]},
+      "firstClearRewards": { "diamonds": 30 },
+      "prerequisite": "1-6"
+    },
+    "2-2": {
+      "id": "2-2",
+      "name": "冰封遗迹",
+      "chapter": 2,
+      "stageIndex": 2,
+      "description": "古代精灵的遗迹，被魔族作为据点使用",
+      "difficulty": "normal",
+      "enemyGroupId": "soldiers_hard",
+      "staminaCost": 10,
+      "recommendedLevel": 7,
+      "rewards": { "exp": 160, "gold": 220, "drops": [
+        { "itemId": "demon_shard", "chance": 100, "minCount": 3, "maxCount": 6 },
+        { "itemId": "potion_hp_large", "chance": 40, "minCount": 1, "maxCount": 1 }
+      ]},
+      "firstClearRewards": { "diamonds": 30 },
+      "prerequisite": "2-1"
+    },
+    "2-3": {
+      "id": "2-3",
+      "name": "魔族要塞前线",
+      "chapter": 2,
+      "stageIndex": 3,
+      "description": "魔族残党的主要据点外围",
+      "difficulty": "normal",
+      "enemyGroupId": "soldiers_hard",
+      "staminaCost": 12,
+      "recommendedLevel": 8,
+      "rewards": { "exp": 180, "gold": 250, "drops": [
+        { "itemId": "demon_shard", "chance": 100, "minCount": 4, "maxCount": 6 },
+        { "itemId": "potion_hp_large", "chance": 45, "minCount": 1, "maxCount": 1 },
+        { "itemId": "axe_iron", "chance": 15, "minCount": 1, "maxCount": 1 }
+      ]},
+      "firstClearRewards": { "diamonds": 30, "itemId": "armor_plate", "itemCount": 1 },
+      "prerequisite": "2-2"
+    },
+    "2-4": {
+      "id": "2-4",
+      "name": "地下通道",
+      "chapter": 2,
+      "stageIndex": 4,
+      "description": "通往魔族要塞内部的秘密通道",
+      "difficulty": "normal",
+      "enemyGroupId": "soldiers_hard",
+      "staminaCost": 12,
+      "recommendedLevel": 8,
+      "rewards": { "exp": 200, "gold": 280, "drops": [
+        { "itemId": "demon_shard", "chance": 100, "minCount": 4, "maxCount": 7 },
+        { "itemId": "potion_hp_large", "chance": 50, "minCount": 1, "maxCount": 2 }
+      ]},
+      "firstClearRewards": { "diamonds": 30 },
+      "prerequisite": "2-3"
+    },
+    "2-5": {
+      "id": "2-5",
+      "name": "要塞大厅",
+      "chapter": 2,
+      "stageIndex": 5,
+      "description": "魔族要塞的中心大厅，精英守卫把守",
+      "difficulty": "normal",
+      "enemyGroupId": "soldiers_hard",
+      "staminaCost": 14,
+      "recommendedLevel": 9,
+      "rewards": { "exp": 220, "gold": 300, "drops": [
+        { "itemId": "demon_shard", "chance": 100, "minCount": 5, "maxCount": 8 },
+        { "itemId": "potion_hp_large", "chance": 50, "minCount": 1, "maxCount": 2 },
+        { "itemId": "robe_mage", "chance": 10, "minCount": 1, "maxCount": 1 }
+      ]},
+      "firstClearRewards": { "diamonds": 50 },
+      "prerequisite": "2-4"
+    },
+    "2-6": {
+      "id": "2-6",
+      "name": "奎尔的领地",
+      "chapter": 2,
+      "stageIndex": 6,
+      "description": "与不死的魔族奎尔决战",
+      "difficulty": "normal",
+      "enemyGroupId": "boss_qual",
+      "staminaCost": 16,
+      "recommendedLevel": 10,
+      "rewards": { "exp": 350, "gold": 500, "drops": [
+        { "itemId": "demon_shard", "chance": 100, "minCount": 8, "maxCount": 12 },
+        { "itemId": "potion_hp_large", "chance": 70, "minCount": 2, "maxCount": 3 },
+        { "itemId": "pendant_himmel", "chance": 15, "minCount": 1, "maxCount": 1 }
+      ]},
+      "firstClearRewards": { "diamonds": 150, "itemId": "axe_eisen", "itemCount": 1 },
+      "prerequisite": "2-5",
+      "dialogueBefore": "before_qual",
+      "dialogueAfter": "after_qual"
+    }
+  }
+}

@@ -1,8 +1,8 @@
 // 游戏主类 — 初始化 PixiJS、管理全局状态
-import { Application } from 'pixi.js';
-import { SceneManager } from './SceneManager';
-import { AssetLoader } from './AssetLoader';
-import { eventBus } from './EventBus';
+import { Application } from "pixi.js";
+import { SceneManager } from "./SceneManager";
+import { AssetLoader } from "./AssetLoader";
+import { eventBus } from "./EventBus";
 
 export class Game {
   app!: Application;
@@ -25,7 +25,7 @@ export class Game {
   async init(): Promise<void> {
     this.app = new Application();
     await this.app.init({
-      canvas: document.getElementById('game-canvas') as HTMLCanvasElement,
+      canvas: document.getElementById("game-canvas") as HTMLCanvasElement,
       width: 960,
       height: 640,
       backgroundColor: 0x0a0e1a,
@@ -42,7 +42,7 @@ export class Game {
     });
 
     // 监听窗口大小变化
-    window.addEventListener('resize', () => this.onResize());
+    window.addEventListener("resize", () => this.onResize());
     this.onResize();
   }
 
@@ -52,7 +52,7 @@ export class Game {
       const w = parent.clientWidth;
       const h = parent.clientHeight;
       this.app.renderer.resize(w, h);
-      eventBus.emit('resize', w, h);
+      eventBus.emit("resize", { width: w, height: h });
     }
   }
 

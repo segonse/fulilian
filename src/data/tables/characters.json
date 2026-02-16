@@ -1,0 +1,258 @@
+[
+  {
+    "id": "frieren",
+    "name": "芙莉蓮",
+    "nameEn": "Frieren",
+    "rarity": "SSR",
+    "role": "mage",
+    "description": "千年精灵魔法使，拥有极高的魔法力量。曾与勇者辛美尔一行击败了魔王。",
+    "element": "ice",
+    "baseStats": {
+      "maxHp": 180, "maxMp": 80, "atk": 20, "mag": 75,
+      "def": 25, "mdf": 50, "spd": 40, "crit": 10, "critDmg": 1.5
+    },
+    "growthRates": {
+      "maxHp": 12, "maxMp": 6, "atk": 1, "mag": 8,
+      "def": 2, "mdf": 4, "spd": 0, "crit": 0.3, "critDmg": 0
+    },
+    "skills": ["zoltraak_frieren", "analyze_defense", "high_magic"],
+    "ultimateSkill": "the_end",
+    "passive": {
+      "id": "magic_analysis",
+      "name": "魔法解析",
+      "description": "每次攻击降低目标魔防5%",
+      "trigger": "on_attack",
+      "effect": { "type": "damage_bonus", "value": 0.05 }
+    },
+    "maxAwakening": 6,
+    "affinityBonuses": [
+      { "level": 5,  "reward": { "type": "stat", "value": "mag+5" } },
+      { "level": 10, "reward": { "type": "story", "value": "frieren_memory_1" } },
+      { "level": 20, "reward": { "type": "stat", "value": "mdf+10" } },
+      { "level": 30, "reward": { "type": "story", "value": "frieren_memory_2" } }
+    ],
+    "visual": {
+      "primaryColor": 10134447,
+      "secondaryColor": 12891133,
+      "icon": "🧝‍♀️",
+      "width": 100,
+      "height": 130
+    }
+  },
+  {
+    "id": "fern",
+    "name": "费伦",
+    "nameEn": "Fern",
+    "rarity": "SSR",
+    "role": "mage",
+    "description": "芙莉蓮的弟子，擅长快速施法。在旅途中不断成长的年轻魔法使。",
+    "element": "thunder",
+    "baseStats": {
+      "maxHp": 200, "maxMp": 60, "atk": 22, "mag": 60,
+      "def": 30, "mdf": 40, "spd": 55, "crit": 15, "critDmg": 1.5
+    },
+    "growthRates": {
+      "maxHp": 15, "maxMp": 4, "atk": 1.5, "mag": 6,
+      "def": 2.5, "mdf": 3, "spd": 0, "crit": 0.4, "critDmg": 0
+    },
+    "skills": ["zoltraak_fern", "rapid_magic", "concentrate"],
+    "ultimateSkill": "barrage_magic",
+    "passive": {
+      "id": "rapid_cast",
+      "name": "高速施法",
+      "description": "回合开始时有30%概率获得速度提升",
+      "trigger": "turn_start",
+      "effect": { "type": "stat_boost", "stat": "spd", "value": 1.5, "duration": 1 }
+    },
+    "maxAwakening": 6,
+    "affinityBonuses": [
+      { "level": 5,  "reward": { "type": "stat", "value": "spd+3" } },
+      { "level": 10, "reward": { "type": "story", "value": "fern_memory_1" } },
+      { "level": 20, "reward": { "type": "stat", "value": "mag+8" } },
+      { "level": 30, "reward": { "type": "story", "value": "fern_memory_2" } }
+    ],
+    "visual": {
+      "primaryColor": 8141037,
+      "secondaryColor": 14538494,
+      "icon": "🧙‍♀️",
+      "width": 96,
+      "height": 126
+    }
+  },
+  {
+    "id": "stark",
+    "name": "修塔尔克",
+    "nameEn": "Stark",
+    "rarity": "SSR",
+    "role": "attacker",
+    "description": "艾泽尔的弟子，力量强大的战士。虽然胆小但在关键时刻总能挺身而出。",
+    "element": "fire",
+    "baseStats": {
+      "maxHp": 350, "maxMp": 40, "atk": 65, "mag": 10,
+      "def": 55, "mdf": 30, "spd": 35, "crit": 20, "critDmg": 2.0
+    },
+    "growthRates": {
+      "maxHp": 25, "maxMp": 2, "atk": 7, "mag": 0.5,
+      "def": 5, "mdf": 2, "spd": 0, "crit": 0.5, "critDmg": 0.02
+    },
+    "skills": ["axe_strike", "lightning_slash", "war_cry"],
+    "ultimateSkill": "eisen_fist",
+    "passive": {
+      "id": "iron_will",
+      "name": "钢铁意志",
+      "description": "HP低于30%时防御力提升50%",
+      "trigger": "hp_below_30",
+      "effect": { "type": "stat_boost", "stat": "def", "value": 1.5, "duration": 99 }
+    },
+    "maxAwakening": 6,
+    "affinityBonuses": [
+      { "level": 5,  "reward": { "type": "stat", "value": "atk+5" } },
+      { "level": 10, "reward": { "type": "story", "value": "stark_memory_1" } },
+      { "level": 20, "reward": { "type": "stat", "value": "def+8" } },
+      { "level": 30, "reward": { "type": "story", "value": "stark_memory_2" } }
+    ],
+    "visual": {
+      "primaryColor": 14427174,
+      "secondaryColor": 16557485,
+      "icon": "⚔️",
+      "width": 104,
+      "height": 136
+    }
+  },
+  {
+    "id": "himmel",
+    "name": "辛美尔",
+    "nameEn": "Himmel",
+    "rarity": "SSR",
+    "role": "attacker",
+    "description": "曾经的勇者，以剑术和领导力闻名。虽已不在人世，但他的精神永存。",
+    "element": "light",
+    "baseStats": {
+      "maxHp": 300, "maxMp": 50, "atk": 60, "mag": 30,
+      "def": 45, "mdf": 40, "spd": 50, "crit": 18, "critDmg": 1.8
+    },
+    "growthRates": {
+      "maxHp": 22, "maxMp": 3, "atk": 6, "mag": 2,
+      "def": 4, "mdf": 3, "spd": 0, "crit": 0.4, "critDmg": 0.01
+    },
+    "skills": ["hero_slash", "holy_blade", "inspire"],
+    "ultimateSkill": "hero_final",
+    "passive": {
+      "id": "hero_spirit",
+      "name": "勇者之魂",
+      "description": "战斗开始时全队攻击力提升10%",
+      "trigger": "battle_start",
+      "effect": { "type": "stat_boost", "stat": "atk", "value": 1.1, "duration": 99, "target": "all_allies" }
+    },
+    "maxAwakening": 6,
+    "visual": {
+      "primaryColor": 4493783,
+      "secondaryColor": 11393254,
+      "icon": "🗡️",
+      "width": 100,
+      "height": 134
+    }
+  },
+  {
+    "id": "heiter",
+    "name": "海塔",
+    "nameEn": "Heiter",
+    "rarity": "SR",
+    "role": "healer",
+    "description": "曾经的勇者队伍的僧侣。费伦的养父，以回复魔法见长。",
+    "element": "light",
+    "baseStats": {
+      "maxHp": 220, "maxMp": 70, "atk": 15, "mag": 55,
+      "def": 30, "mdf": 55, "spd": 30, "crit": 5, "critDmg": 1.3
+    },
+    "growthRates": {
+      "maxHp": 16, "maxMp": 5, "atk": 1, "mag": 5,
+      "def": 2, "mdf": 5, "spd": 0, "crit": 0.2, "critDmg": 0
+    },
+    "skills": ["heal_light", "purify", "holy_barrier"],
+    "ultimateSkill": "miracle_heal",
+    "passive": {
+      "id": "divine_grace",
+      "name": "神圣恩惠",
+      "description": "治疗时有20%概率额外恢复30%",
+      "trigger": "on_heal",
+      "effect": { "type": "heal", "value": 0.3 }
+    },
+    "maxAwakening": 6,
+    "visual": {
+      "primaryColor": 16766720,
+      "secondaryColor": 16777164,
+      "icon": "⛪",
+      "width": 96,
+      "height": 128
+    }
+  },
+  {
+    "id": "eisen",
+    "name": "艾泽尔",
+    "nameEn": "Eisen",
+    "rarity": "SR",
+    "role": "tank",
+    "description": "曾经的勇者队伍的战士。修塔尔克的师父，矮人族最强战士。",
+    "element": "none",
+    "baseStats": {
+      "maxHp": 400, "maxMp": 30, "atk": 55, "mag": 5,
+      "def": 70, "mdf": 35, "spd": 25, "crit": 12, "critDmg": 1.6
+    },
+    "growthRates": {
+      "maxHp": 30, "maxMp": 1, "atk": 5, "mag": 0,
+      "def": 7, "mdf": 3, "spd": 0, "crit": 0.3, "critDmg": 0.01
+    },
+    "skills": ["iron_fist", "shield_wall", "provoke"],
+    "ultimateSkill": "earth_breaker",
+    "passive": {
+      "id": "dwarven_endurance",
+      "name": "矮人耐力",
+      "description": "被击时有25%概率减少50%伤害",
+      "trigger": "on_hit",
+      "effect": { "type": "shield", "value": 0.5 }
+    },
+    "maxAwakening": 6,
+    "visual": {
+      "primaryColor": 7829367,
+      "secondaryColor": 12632256,
+      "icon": "🛡️",
+      "width": 108,
+      "height": 130
+    }
+  },
+  {
+    "id": "serie",
+    "name": "赛莉耶",
+    "nameEn": "Serie",
+    "rarity": "SSR",
+    "role": "mage",
+    "description": "大陆魔法协会会长，拥有超越芙莉蓮的魔法知识。千年大魔法使。",
+    "element": "thunder",
+    "baseStats": {
+      "maxHp": 170, "maxMp": 100, "atk": 15, "mag": 85,
+      "def": 20, "mdf": 60, "spd": 45, "crit": 12, "critDmg": 1.6
+    },
+    "growthRates": {
+      "maxHp": 10, "maxMp": 8, "atk": 0.5, "mag": 9,
+      "def": 1.5, "mdf": 5, "spd": 0, "crit": 0.3, "critDmg": 0
+    },
+    "skills": ["thunder_bolt", "arcane_blast", "mana_surge"],
+    "ultimateSkill": "ancient_sorcery",
+    "passive": {
+      "id": "supreme_mage",
+      "name": "至高魔法使",
+      "description": "每次施法后魔力消耗降低10%（可叠加）",
+      "trigger": "on_attack",
+      "effect": { "type": "energy_gain", "value": 10 }
+    },
+    "maxAwakening": 6,
+    "visual": {
+      "primaryColor": 2263842,
+      "secondaryColor": 8900331,
+      "icon": "🔮",
+      "width": 98,
+      "height": 132
+    }
+  }
+]

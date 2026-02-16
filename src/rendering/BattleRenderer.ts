@@ -165,6 +165,9 @@ export class BattleRenderer {
       case "death":
         await this.playDeath(data);
         break;
+      case "ultimateCutIn":
+        await this.playUltimateCutIn(data);
+        break;
     }
     this.updateAllBars();
   }
@@ -195,6 +198,7 @@ export class BattleRenderer {
       target.y - 50,
       data.damage!,
       "physical",
+      { isCritical: data.isCritical, elementAdvantage: data.elementAdvantage },
     );
 
     if (config && config.screenShake > 0) {
@@ -243,6 +247,7 @@ export class BattleRenderer {
       target.y - 50,
       data.damage!,
       "magical",
+      { isCritical: data.isCritical, elementAdvantage: data.elementAdvantage },
     );
 
     if (config.screenShake > 0) {
@@ -285,6 +290,10 @@ export class BattleRenderer {
           sprite.y - 50,
           data.damages![i],
           "magical",
+          {
+            isCritical: data.isCritical,
+            elementAdvantage: data.elementAdvantage,
+          },
         );
       }
     });
@@ -396,6 +405,122 @@ export class BattleRenderer {
     if (!target) return;
     await target.playAnim("death");
     target.setDead();
+  }
+
+  // 必杀技 Cut-In 演出
+  private async playUltimateCutIn(data: AnimationEventData): Promise<void> {
+    const attacker = data.attacker;
+    if (!attacker) return;
+
+    const w = this.game.width;
+    const h = this.game.height;
+
+    // 创建全屏遮罩
+    const overlay = new Graphics();
+    overlay.rect(0, 0, w, h);
+    overlay.fill({ color: 0x000000, alpha: 0.85 });
+    this.effectContainer.addChild(overlay);
+
+    // 横幅背景条
+    const banner = new Graphics();
+    const bannerH = 80;
+    banner.rect(0, h / 2 - bannerH / 2, w, bannerH);
+    const bannerColor = attacker.isEnemy ? 0x7f1d1d : 0x1e1b4b;
+    banner.fill({ color: bannerColor, alpha: 0.9 });
+    // 上下金色边线
+    banner.rect(0, h / 2 - bannerH / 2, w, 2);
+    banner.fill({ color: 0xffd700 });
+    banner.rect(0, h / 2 + bannerH / 2 - 2, w, 2);
+    banner.fill({ color: 0xffd700 });
+    this.effectContainer.addChild(banner);
+
+    // 角色图标
+    const { Text } = await import("pixi.js");
+    const icon = new Text({
+      text: attacker.visual.icon,
+      style: { fontSize: 42 },
+    });
+    icon.anchor.set(0.5);
+    icon.x = w * 0.3;
+    icon.y = h / 2;
+    this.effectContainer.addChild(icon);
+
+    // 技能名称
+    const skillName = data.skill?.name || "必杀技";
+    const nameText = new Text({
+      text: `『 ${skillName} 』`,
+      style: {
+        fontFamily: "Noto Sans SC, sans-serif",
+        fontSize: 28,
+        fontWeight: "700",
+        fill: 0xffd700,
+        letterSpacing: 4,
+      },
+    });
+    nameText.anchor.set(0.5);
+    nameText.x = w * 0.6;
+    nameText.y = h / 2 - 8;
+    this.effectContainer.addChild(nameText);
+
+    // 角色名
+    const charText = new Text({
+      text: attacker.name,
+      style: {
+        fontFamily: "Noto Sans SC, sans-serif",
+        fontSize: 14,
+        fill: 0x94a3b8,
+      },
+    });
+    charText.anchor.set(0.5);
+    charText.x = w * 0.6;
+    charText.y = h / 2 + 20;
+    this.effectContainer.addChild(charText);
+
+    // 闪光效果
+    const flash = new Graphics();
+    flash.rect(0, 0, w, h);
+    flash.fill({ color: 0xffffff, alpha: 0.4 });
+    this.effectContainer.addChild(flash);
+
+    await wait(100);
+    flash.alpha = 0;
+
+    // 停留展示
+    await wait(1200);
+
+    // 淡出移除
+    overlay.alpha = 0;
+    banner.alpha = 0;
+    icon.alpha = 0;
+    nameText.alpha = 0;
+    charText.alpha = 0;
+
+    await wait(200);
+
+    this.effectContainer.removeChild(overlay);
+    this.effectContainer.removeChild(banner);
+    this.effectContainer.removeChild(icon);
+    this.effectContainer.removeChild(nameText);
+    this.effectContainer.removeChild(charText);
+    this.effectContainer.removeChild(flash);
+    overlay.destroy();
+    banner.destroy();
+    icon.destroy();
+    nameText.destroy();
+    charText.destroy();
+    flash.destroy();
+  }
+
+  // 胜利演出
+  async playVictory(): Promise<void> {
+    // 所有存活我方单位播放胜利动画
+    const promises: Promise<void>[] = [];
+    this.partySprites.forEach((sprite) => {
+      if (!sprite.unit.isDead) {
+        promises.push(sprite.playAnim("victory"));
+      }
+    });
+    await Promise.all(promises);
   }
 
   // 屏幕震动

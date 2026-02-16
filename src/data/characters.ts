@@ -1,4 +1,8 @@
-import type { CharacterDef, CharacterAnimConfig } from "./types";
+import type {
+  CharacterDef,
+  CharacterAnimConfig,
+  PassiveSkillDef,
+} from "./types";
 
 export const PARTY_MEMBERS: CharacterDef[] = [
   {
@@ -15,8 +19,19 @@ export const PARTY_MEMBERS: CharacterDef[] = [
       def: 25,
       mdf: 50,
       spd: 40,
+      crit: 10,
+      critDmg: 1.5,
     },
     skills: ["zoltraak_frieren", "analyze_defense", "high_magic"],
+    ultimateSkill: "the_end",
+    element: "ice",
+    passive: {
+      id: "magic_analysis",
+      name: "魔法解析",
+      description: "每次攻击降低目标魔防5%",
+      trigger: "on_attack",
+      effect: { type: "damage_bonus", value: 0.05 },
+    },
     visual: {
       primaryColor: 0x9ca3af,
       secondaryColor: 0xc4b5fd,
@@ -39,8 +54,19 @@ export const PARTY_MEMBERS: CharacterDef[] = [
       def: 30,
       mdf: 40,
       spd: 55,
+      crit: 15,
+      critDmg: 1.5,
     },
     skills: ["zoltraak_fern", "rapid_magic", "concentrate"],
+    ultimateSkill: "barrage_magic",
+    element: "thunder",
+    passive: {
+      id: "rapid_cast",
+      name: "高速施法",
+      description: "回合开始时有30%概率获得额外行动",
+      trigger: "turn_start",
+      effect: { type: "stat_boost", stat: "spd", value: 1.5, duration: 1 },
+    },
     visual: {
       primaryColor: 0x7c3aed,
       secondaryColor: 0xddd6fe,
@@ -63,8 +89,19 @@ export const PARTY_MEMBERS: CharacterDef[] = [
       def: 55,
       mdf: 30,
       spd: 35,
+      crit: 20,
+      critDmg: 2.0,
     },
     skills: ["axe_strike", "lightning_slash", "war_cry"],
+    ultimateSkill: "eisen_fist",
+    element: "fire",
+    passive: {
+      id: "iron_will",
+      name: "钢铁意志",
+      description: "HP低于30%时防御力提升50%",
+      trigger: "hp_below_30",
+      effect: { type: "stat_boost", stat: "def", value: 1.5, duration: 99 },
+    },
     visual: {
       primaryColor: 0xdc2626,
       secondaryColor: 0xfca5a5,
