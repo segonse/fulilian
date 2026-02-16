@@ -1,0 +1,481 @@
+/* ===== 全局重置 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-bg: #0a0e1a;
+  --color-surface: #131a2e;
+  --color-surface-light: #1c2541;
+  --color-primary: #6c63ff;
+  --color-accent: #ff6b9d;
+  --color-hp: #4ade80;
+  --color-hp-warning: #fbbf24;
+  --color-hp-danger: #ef4444;
+  --color-mp: #60a5fa;
+  --color-text: #e2e8f0;
+  --color-text-dim: #94a3b8;
+  --color-gold: #ffd700;
+  --font-main: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ===== 应用布局 ===== */
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* UI 层覆盖在 Canvas 上方 */
+#ui-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#ui-layer * {
+  pointer-events: auto;
+}
+
+/* ===== 战斗 HUD ===== */
+.battle-hud {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.hud-top {
+  pointer-events: none;
+}
+
+.turn-indicator {
+  text-align: center;
+  padding: 8px;
+  font-size: 14px;
+  color: var(--color-text-dim);
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+/* 我方状态栏（嵌入底部面板顶部） */
+.hud-party {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 16px;
+  pointer-events: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.party-status {
+  background: rgba(19, 26, 46, 0.85);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 6px 12px;
+  min-width: 150px;
+  transition: all 0.3s;
+}
+
+.party-status.active {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 10px rgba(108, 99, 255, 0.25);
+}
+
+.party-status.dead {
+  opacity: 0.35;
+}
+
+.ps-name {
+  font-size: 12px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ps-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bar-container {
+  position: relative;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.bar-container.small {
+  height: 10px;
+}
+
+.hp-bar {
+  height: 100%;
+  background: var(--color-hp);
+  border-radius: 7px;
+  transition: width 0.4s ease;
+}
+
+.hp-bar.warning {
+  background: var(--color-hp-warning);
+}
+.hp-bar.danger {
+  background: var(--color-hp-danger);
+}
+
+.mp-bar {
+  height: 100%;
+  background: var(--color-mp);
+  border-radius: 7px;
+  transition: width 0.4s ease;
+}
+
+.bar-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 9px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+}
+
+/* ===== 底部面板 ===== */
+.hud-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  background: rgba(19, 26, 46, 0.92);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.hud-bottom-main {
+  display: flex;
+  height: 150px;
+}
+
+.action-menu {
+  flex: 1;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.action-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--color-primary);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.action-buttons .btn {
+  flex: 1;
+  padding: 10px;
+  font-size: 14px;
+}
+
+.action-hint {
+  font-size: 14px;
+  color: var(--color-gold);
+  margin-bottom: 10px;
+  animation: pulse-text 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-text {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 140px;
+}
+
+/* 技能项（包含按钮和tooltip） */
+.skill-item {
+  position: relative;
+}
+
+.skill-item.disabled {
+  opacity: 0.4;
+}
+
+.skill-item .skill-name {
+  flex: 1;
+  text-align: left;
+}
+
+/* 技能描述tooltip */
+.skill-tooltip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: 260px;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(108, 99, 255, 0.3);
+  border-radius: 10px;
+  padding: 12px;
+  z-index: 200;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.skill-item:hover .skill-tooltip,
+.skill-item:focus-within .skill-tooltip {
+  display: block;
+}
+
+.tooltip-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin-bottom: 6px;
+}
+
+.tooltip-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.tag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.tag-type {
+  background: rgba(108, 99, 255, 0.2);
+  color: #a78bfa;
+}
+.tag-target {
+  background: rgba(96, 165, 250, 0.2);
+  color: #60a5fa;
+}
+.tag-effect {
+  background: rgba(74, 222, 128, 0.2);
+  color: #4ade80;
+}
+.tag-hits {
+  background: rgba(251, 191, 36, 0.2);
+  color: #fbbf24;
+}
+
+.tooltip-desc {
+  font-size: 12px;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.tooltip-power {
+  font-size: 11px;
+  color: #f97316;
+  font-weight: 600;
+}
+
+.tooltip-buff {
+  font-size: 11px;
+  color: #4ade80;
+  font-weight: 600;
+}
+
+.waiting-text {
+  color: var(--color-text-dim);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.battle-log {
+  flex: 1;
+  padding: 10px 12px;
+  overflow-y: auto;
+  font-size: 12px;
+  color: var(--color-text-dim);
+  line-height: 1.6;
+}
+
+.log-line {
+  padding: 1px 0;
+  animation: logSlide 0.3s ease-out;
+}
+
+@keyframes logSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ===== 按钮 ===== */
+.btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: var(--font-main);
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--color-text);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+}
+.btn-attack {
+  background: #dc2626;
+}
+.btn-skill-menu {
+  background: #7c3aed;
+}
+.btn-defend {
+  background: #2563eb;
+}
+.btn-cancel {
+  background: #475569;
+}
+
+.btn-skill {
+  background: var(--color-surface-light);
+  border: 1px solid #334155;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+}
+
+.btn-skill:hover {
+  border-color: var(--color-primary);
+}
+.btn-skill.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.mp-cost {
+  color: var(--color-mp);
+  font-size: 11px;
+}
+
+/* ===== 覆盖层 ===== */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.overlay.show {
+  display: flex;
+}
+
+.overlay-content {
+  text-align: center;
+  padding: 40px;
+  background: var(--color-surface);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.overlay-content h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.overlay.victory h2 {
+  color: var(--color-gold);
+}
+.overlay.defeat h2 {
+  color: var(--color-hp-danger);
+}
+
+.overlay-content p {
+  color: var(--color-text-dim);
+  margin-bottom: 20px;
+}
+
+.overlay-content .btn {
+  padding: 10px 30px;
+  font-size: 16px;
+}
+
+/* ===== 滚动条 ===== */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+}
