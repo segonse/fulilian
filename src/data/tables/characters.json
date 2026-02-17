@@ -8,12 +8,26 @@
     "description": "千年精灵魔法使，拥有极高的魔法力量。曾与勇者辛美尔一行击败了魔王。",
     "element": "ice",
     "baseStats": {
-      "maxHp": 180, "maxMp": 80, "atk": 20, "mag": 75,
-      "def": 25, "mdf": 50, "spd": 40, "crit": 10, "critDmg": 1.5
+      "maxHp": 180,
+      "maxMp": 80,
+      "atk": 20,
+      "mag": 75,
+      "def": 25,
+      "mdf": 50,
+      "spd": 40,
+      "crit": 10,
+      "critDmg": 1.5
     },
     "growthRates": {
-      "maxHp": 12, "maxMp": 6, "atk": 1, "mag": 8,
-      "def": 2, "mdf": 4, "spd": 0, "crit": 0.3, "critDmg": 0
+      "maxHp": 12,
+      "maxMp": 6,
+      "atk": 1,
+      "mag": 8,
+      "def": 2,
+      "mdf": 4,
+      "spd": 0,
+      "crit": 0.3,
+      "critDmg": 0
     },
     "skills": ["zoltraak_frieren", "analyze_defense", "high_magic"],
     "ultimateSkill": "the_end",
@@ -26,10 +40,16 @@
     },
     "maxAwakening": 6,
     "affinityBonuses": [
-      { "level": 5,  "reward": { "type": "stat", "value": "mag+5" } },
-      { "level": 10, "reward": { "type": "story", "value": "frieren_memory_1" } },
+      { "level": 5, "reward": { "type": "stat", "value": "mag+5" } },
+      {
+        "level": 10,
+        "reward": { "type": "story", "value": "frieren_memory_1" }
+      },
       { "level": 20, "reward": { "type": "stat", "value": "mdf+10" } },
-      { "level": 30, "reward": { "type": "story", "value": "frieren_memory_2" } }
+      {
+        "level": 30,
+        "reward": { "type": "story", "value": "frieren_memory_2" }
+      }
     ],
     "visual": {
       "primaryColor": 10134447,
@@ -48,12 +68,26 @@
     "description": "芙莉蓮的弟子，擅长快速施法。在旅途中不断成长的年轻魔法使。",
     "element": "thunder",
     "baseStats": {
-      "maxHp": 200, "maxMp": 60, "atk": 22, "mag": 60,
-      "def": 30, "mdf": 40, "spd": 55, "crit": 15, "critDmg": 1.5
+      "maxHp": 200,
+      "maxMp": 60,
+      "atk": 22,
+      "mag": 60,
+      "def": 30,
+      "mdf": 40,
+      "spd": 55,
+      "crit": 15,
+      "critDmg": 1.5
     },
     "growthRates": {
-      "maxHp": 15, "maxMp": 4, "atk": 1.5, "mag": 6,
-      "def": 2.5, "mdf": 3, "spd": 0, "crit": 0.4, "critDmg": 0
+      "maxHp": 15,
+      "maxMp": 4,
+      "atk": 1.5,
+      "mag": 6,
+      "def": 2.5,
+      "mdf": 3,
+      "spd": 0,
+      "crit": 0.4,
+      "critDmg": 0
     },
     "skills": ["zoltraak_fern", "rapid_magic", "concentrate"],
     "ultimateSkill": "barrage_magic",
@@ -62,11 +96,16 @@
       "name": "高速施法",
       "description": "回合开始时有30%概率获得速度提升",
       "trigger": "turn_start",
-      "effect": { "type": "stat_boost", "stat": "spd", "value": 1.5, "duration": 1 }
+      "effect": {
+        "type": "stat_boost",
+        "stat": "spd",
+        "value": 1.5,
+        "duration": 1
+      }
     },
     "maxAwakening": 6,
     "affinityBonuses": [
-      { "level": 5,  "reward": { "type": "stat", "value": "spd+3" } },
+      { "level": 5, "reward": { "type": "stat", "value": "spd+3" } },
       { "level": 10, "reward": { "type": "story", "value": "fern_memory_1" } },
       { "level": 20, "reward": { "type": "stat", "value": "mag+8" } },
       { "level": 30, "reward": { "type": "story", "value": "fern_memory_2" } }
@@ -88,12 +127,26 @@
     "description": "艾泽尔的弟子，力量强大的战士。虽然胆小但在关键时刻总能挺身而出。",
     "element": "fire",
     "baseStats": {
-      "maxHp": 350, "maxMp": 40, "atk": 65, "mag": 10,
-      "def": 55, "mdf": 30, "spd": 35, "crit": 20, "critDmg": 2.0
+      "maxHp": 350,
+      "maxMp": 40,
+      "atk": 65,
+      "mag": 10,
+      "def": 55,
+      "mdf": 30,
+      "spd": 35,
+      "crit": 20,
+      "critDmg": 2.0
     },
     "growthRates": {
-      "maxHp": 25, "maxMp": 2, "atk": 7, "mag": 0.5,
-      "def": 5, "mdf": 2, "spd": 0, "crit": 0.5, "critDmg": 0.02
+      "maxHp": 25,
+      "maxMp": 2,
+      "atk": 7,
+      "mag": 0.5,
+      "def": 5,
+      "mdf": 2,
+      "spd": 0,
+      "crit": 0.5,
+      "critDmg": 0.02
     },
     "skills": ["axe_strike", "lightning_slash", "war_cry"],
     "ultimateSkill": "eisen_fist",
@@ -102,11 +155,16 @@
       "name": "钢铁意志",
       "description": "HP低于30%时防御力提升50%",
       "trigger": "hp_below_30",
-      "effect": { "type": "stat_boost", "stat": "def", "value": 1.5, "duration": 99 }
+      "effect": {
+        "type": "stat_boost",
+        "stat": "def",
+        "value": 1.5,
+        "duration": 99
+      }
     },
     "maxAwakening": 6,
     "affinityBonuses": [
-      { "level": 5,  "reward": { "type": "stat", "value": "atk+5" } },
+      { "level": 5, "reward": { "type": "stat", "value": "atk+5" } },
       { "level": 10, "reward": { "type": "story", "value": "stark_memory_1" } },
       { "level": 20, "reward": { "type": "stat", "value": "def+8" } },
       { "level": 30, "reward": { "type": "story", "value": "stark_memory_2" } }
@@ -128,12 +186,26 @@
     "description": "曾经的勇者，以剑术和领导力闻名。虽已不在人世，但他的精神永存。",
     "element": "light",
     "baseStats": {
-      "maxHp": 300, "maxMp": 50, "atk": 60, "mag": 30,
-      "def": 45, "mdf": 40, "spd": 50, "crit": 18, "critDmg": 1.8
+      "maxHp": 300,
+      "maxMp": 50,
+      "atk": 60,
+      "mag": 30,
+      "def": 45,
+      "mdf": 40,
+      "spd": 50,
+      "crit": 18,
+      "critDmg": 1.8
     },
     "growthRates": {
-      "maxHp": 22, "maxMp": 3, "atk": 6, "mag": 2,
-      "def": 4, "mdf": 3, "spd": 0, "crit": 0.4, "critDmg": 0.01
+      "maxHp": 22,
+      "maxMp": 3,
+      "atk": 6,
+      "mag": 2,
+      "def": 4,
+      "mdf": 3,
+      "spd": 0,
+      "crit": 0.4,
+      "critDmg": 0.01
     },
     "skills": ["hero_slash", "holy_blade", "inspire"],
     "ultimateSkill": "hero_final",
@@ -142,7 +214,13 @@
       "name": "勇者之魂",
       "description": "战斗开始时全队攻击力提升10%",
       "trigger": "battle_start",
-      "effect": { "type": "stat_boost", "stat": "atk", "value": 1.1, "duration": 99, "target": "all_allies" }
+      "effect": {
+        "type": "stat_boost",
+        "stat": "atk",
+        "value": 1.1,
+        "duration": 99,
+        "target": "all_allies"
+      }
     },
     "maxAwakening": 6,
     "visual": {
@@ -162,12 +240,26 @@
     "description": "曾经的勇者队伍的僧侣。费伦的养父，以回复魔法见长。",
     "element": "light",
     "baseStats": {
-      "maxHp": 220, "maxMp": 70, "atk": 15, "mag": 55,
-      "def": 30, "mdf": 55, "spd": 30, "crit": 5, "critDmg": 1.3
+      "maxHp": 220,
+      "maxMp": 70,
+      "atk": 15,
+      "mag": 55,
+      "def": 30,
+      "mdf": 55,
+      "spd": 30,
+      "crit": 5,
+      "critDmg": 1.3
     },
     "growthRates": {
-      "maxHp": 16, "maxMp": 5, "atk": 1, "mag": 5,
-      "def": 2, "mdf": 5, "spd": 0, "crit": 0.2, "critDmg": 0
+      "maxHp": 16,
+      "maxMp": 5,
+      "atk": 1,
+      "mag": 5,
+      "def": 2,
+      "mdf": 5,
+      "spd": 0,
+      "crit": 0.2,
+      "critDmg": 0
     },
     "skills": ["heal_light", "purify", "holy_barrier"],
     "ultimateSkill": "miracle_heal",
@@ -196,12 +288,26 @@
     "description": "曾经的勇者队伍的战士。修塔尔克的师父，矮人族最强战士。",
     "element": "none",
     "baseStats": {
-      "maxHp": 400, "maxMp": 30, "atk": 55, "mag": 5,
-      "def": 70, "mdf": 35, "spd": 25, "crit": 12, "critDmg": 1.6
+      "maxHp": 400,
+      "maxMp": 30,
+      "atk": 55,
+      "mag": 5,
+      "def": 70,
+      "mdf": 35,
+      "spd": 25,
+      "crit": 12,
+      "critDmg": 1.6
     },
     "growthRates": {
-      "maxHp": 30, "maxMp": 1, "atk": 5, "mag": 0,
-      "def": 7, "mdf": 3, "spd": 0, "crit": 0.3, "critDmg": 0.01
+      "maxHp": 30,
+      "maxMp": 1,
+      "atk": 5,
+      "mag": 0,
+      "def": 7,
+      "mdf": 3,
+      "spd": 0,
+      "crit": 0.3,
+      "critDmg": 0.01
     },
     "skills": ["iron_fist", "shield_wall", "provoke"],
     "ultimateSkill": "earth_breaker",
@@ -230,12 +336,26 @@
     "description": "大陆魔法协会会长，拥有超越芙莉蓮的魔法知识。千年大魔法使。",
     "element": "thunder",
     "baseStats": {
-      "maxHp": 170, "maxMp": 100, "atk": 15, "mag": 85,
-      "def": 20, "mdf": 60, "spd": 45, "crit": 12, "critDmg": 1.6
+      "maxHp": 170,
+      "maxMp": 100,
+      "atk": 15,
+      "mag": 85,
+      "def": 20,
+      "mdf": 60,
+      "spd": 45,
+      "crit": 12,
+      "critDmg": 1.6
     },
     "growthRates": {
-      "maxHp": 10, "maxMp": 8, "atk": 0.5, "mag": 9,
-      "def": 1.5, "mdf": 5, "spd": 0, "crit": 0.3, "critDmg": 0
+      "maxHp": 10,
+      "maxMp": 8,
+      "atk": 0.5,
+      "mag": 9,
+      "def": 1.5,
+      "mdf": 5,
+      "spd": 0,
+      "crit": 0.3,
+      "critDmg": 0
     },
     "skills": ["thunder_bolt", "arcane_blast", "mana_surge"],
     "ultimateSkill": "ancient_sorcery",
@@ -253,6 +373,102 @@
       "icon": "🔮",
       "width": 98,
       "height": 132
+    }
+  },
+  {
+    "id": "laval",
+    "name": "拉瓦尔",
+    "nameEn": "Laval",
+    "rarity": "R",
+    "role": "attacker",
+    "description": "来自边境村庄的年轻剑士，虽然技术粗糙但干劲十足。",
+    "element": "none",
+    "baseStats": {
+      "maxHp": 220,
+      "maxMp": 25,
+      "atk": 40,
+      "mag": 10,
+      "def": 30,
+      "mdf": 15,
+      "spd": 35,
+      "crit": 8,
+      "critDmg": 1.5
+    },
+    "growthRates": {
+      "maxHp": 18,
+      "maxMp": 1,
+      "atk": 4,
+      "mag": 0,
+      "def": 3,
+      "mdf": 1,
+      "spd": 0,
+      "crit": 0.2,
+      "critDmg": 0
+    },
+    "skills": ["slash_basic", "guard_stance"],
+    "ultimateSkill": "power_strike",
+    "passive": {
+      "id": "fighting_spirit",
+      "name": "战斗意志",
+      "description": "HP低于50%时攻击力提升15%",
+      "trigger": "on_attack",
+      "effect": { "type": "damage_bonus", "value": 0.15 }
+    },
+    "maxAwakening": 4,
+    "visual": {
+      "primaryColor": 11184810,
+      "secondaryColor": 8421504,
+      "icon": "⚔️",
+      "width": 100,
+      "height": 125
+    }
+  },
+  {
+    "id": "linie",
+    "name": "莉内",
+    "nameEn": "Linie",
+    "rarity": "R",
+    "role": "support",
+    "description": "魔法学院的见习生，擅长基础治愈和风属性魔法。",
+    "element": "none",
+    "baseStats": {
+      "maxHp": 160,
+      "maxMp": 45,
+      "atk": 12,
+      "mag": 35,
+      "def": 18,
+      "mdf": 30,
+      "spd": 30,
+      "crit": 5,
+      "critDmg": 1.5
+    },
+    "growthRates": {
+      "maxHp": 10,
+      "maxMp": 3,
+      "atk": 0.5,
+      "mag": 3,
+      "def": 1,
+      "mdf": 2,
+      "spd": 0,
+      "crit": 0.1,
+      "critDmg": 0
+    },
+    "skills": ["magic_arrow", "heal_light"],
+    "ultimateSkill": "wind_blast",
+    "passive": {
+      "id": "gentle_heart",
+      "name": "温柔之心",
+      "description": "治愈技能效果提升10%",
+      "trigger": "on_attack",
+      "effect": { "type": "damage_bonus", "value": 0.1 }
+    },
+    "maxAwakening": 4,
+    "visual": {
+      "primaryColor": 6750054,
+      "secondaryColor": 10066329,
+      "icon": "🌿",
+      "width": 95,
+      "height": 125
     }
   }
 ]

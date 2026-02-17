@@ -11,6 +11,10 @@ import { ResultScreen } from "./screens/ResultScreen";
 import { CharacterScreen } from "./screens/CharacterScreen";
 import { GachaScreen } from "./screens/GachaScreen";
 import { TeamScreen } from "./screens/TeamScreen";
+import { InventoryScreen } from "./screens/InventoryScreen";
+import { QuestScreen } from "./screens/QuestScreen";
+import { DialogueScreen } from "./screens/DialogueScreen";
+import { SettingsScreen } from "./screens/SettingsScreen";
 
 async function bootstrap() {
   const app = GameApp.instance;
@@ -25,6 +29,10 @@ async function bootstrap() {
   app.scenes.register("character", () => new CharacterScreen());
   app.scenes.register("gacha", () => new GachaScreen());
   app.scenes.register("team", () => new TeamScreen());
+  app.scenes.register("inventory", () => new InventoryScreen());
+  app.scenes.register("quest", () => new QuestScreen());
+  app.scenes.register("dialogue", () => new DialogueScreen());
+  app.scenes.register("settings", () => new SettingsScreen());
 
   // 启动标题画面
   await app.scenes.switchTo("title", { type: "fade", duration: 0.6 });

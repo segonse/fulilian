@@ -1,10 +1,11 @@
 // 新主入口 — 初始化所有系统、注册场景、启动游戏
-import { Application } from 'pixi.js';
-import { SceneManagerNew, type GameScene } from './SceneManager.new';
-import { AssetLoader } from './AssetLoader';
-import { InputManager } from './InputManager';
-import { SaveManager } from './SaveManager';
-import { DataManager } from '../data/DataManager';
+import { Application } from "pixi.js";
+import { SceneManagerNew, type GameScene } from "./SceneManager";
+import { AssetLoader } from "./AssetLoader";
+import { InputManager } from "./InputManager";
+import { SaveManager } from "./SaveManager";
+import { DataManager } from "../data/DataManager";
+import { AudioManager } from "./AudioManager";
 
 // ===== 全局单例 =====
 
@@ -12,6 +13,7 @@ export class GameApp {
   app!: Application;
   scenes!: SceneManagerNew;
   assets!: AssetLoader;
+  audio!: AudioManager;
 
   // 画布尺寸
   width = 960;
@@ -36,7 +38,7 @@ export class GameApp {
     // 1. PixiJS Application
     this.app = new Application();
     await this.app.init({
-      canvas: document.getElementById('game-canvas') as HTMLCanvasElement,
+      canvas: document.getElementById("game-canvas") as HTMLCanvasElement,
       width: this.width,
       height: this.height,
       backgroundColor: 0x0a0e1a,
@@ -60,16 +62,29 @@ export class GameApp {
     // 6. 输入管理器
     InputManager.init(this.app.canvas as HTMLCanvasElement);
 
-    // 7. 主循环
+    // 7. 音频管理器
+    this.audio = AudioManager.getInstance();
+    // 从存档恢复音量设置
+    const save = SaveManager.data;
+    if (save?.settings) {
+      const s = save.settings as any;
+      if (s.masterVolume !== undefined)
+        this.audio.masterVolume = s.masterVolume;
+      if (s.bgmVolume !== undefined) this.audio.bgmVolume = s.bgmVolume;
+      if (s.seVolume !== undefined) this.audio.seVolume = s.seVolume;
+      if (s.muted !== undefined) this.audio.muted = s.muted;
+    }
+
+    // 8. 主循环
     this.app.ticker.add((ticker) => {
       this.scenes.update(ticker.deltaTime);
     });
 
-    // 8. 窗口大小适配
-    window.addEventListener('resize', () => this._onResize());
+    // 9. 窗口大小适配
+    window.addEventListener("resize", () => this._onResize());
     this._onResize();
 
-    console.log('🎮 GameApp 初始化完成');
+    console.log("🎮 GameApp 初始化完成");
   }
 
   private _onResize(): void {
@@ -84,6 +99,7 @@ export class GameApp {
   }
 
   destroy(): void {
+    this.audio.destroy();
     InputManager.destroy();
     SaveManager.destroy();
     this.app.destroy(true);

@@ -3,437 +3,994 @@
     "id": "zoltraak_frieren",
     "name": "一般攻击魔法",
     "description": "基础的攻击魔法 Zoltraak",
-    "type": "magical", "target": "single", "effect": "damage",
-    "power": 1.2, "mpCost": 5, "element": "ice",
-    "levelScaling": { "powerPerLevel": 0.08, "mpCostReduction": 0, "maxLevel": 10 },
+    "type": "magical",
+    "target": "single",
+    "effect": "damage",
+    "power": 1.2,
+    "mpCost": 5,
+    "element": "ice",
+    "levelScaling": {
+      "powerPerLevel": 0.08,
+      "mpCostReduction": 0,
+      "maxLevel": 10
+    },
     "vfx": {
-      "casterAnim": "cast", "color": 10980282, "particleCount": 15,
-      "hasBeam": true, "beamColor": 10980282, "beamWidth": 4,
-      "screenShake": 3, "screenFlash": false, "effectDuration": 600, "hitEffect": "burst"
+      "casterAnim": "cast",
+      "color": 10980282,
+      "particleCount": 15,
+      "hasBeam": true,
+      "beamColor": 10980282,
+      "beamWidth": 4,
+      "screenShake": 3,
+      "screenFlash": false,
+      "effectDuration": 600,
+      "hitEffect": "burst"
     }
   },
   "analyze_defense": {
     "id": "analyze_defense",
     "name": "防御魔法解析",
     "description": "解析并降低敌人的魔法防御",
-    "type": "magical", "target": "single", "effect": "debuff",
-    "power": 0.6, "mpCost": 8,
+    "type": "magical",
+    "target": "single",
+    "effect": "debuff",
+    "power": 0.6,
+    "mpCost": 8,
     "buff": { "stat": "mdf", "multiplier": 0.5, "duration": 3 },
-    "levelScaling": { "powerPerLevel": 0.05, "mpCostReduction": 0.5, "maxLevel": 10 },
+    "levelScaling": {
+      "powerPerLevel": 0.05,
+      "mpCostReduction": 0.5,
+      "maxLevel": 10
+    },
     "vfx": {
-      "casterAnim": "cast", "color": 16020150, "particleCount": 10,
-      "hasBeam": true, "beamColor": 16020150, "beamWidth": 2,
-      "screenShake": 2, "screenFlash": false, "effectDuration": 500, "hitEffect": "burst"
+      "casterAnim": "cast",
+      "color": 16020150,
+      "particleCount": 10,
+      "hasBeam": true,
+      "beamColor": 16020150,
+      "beamWidth": 2,
+      "screenShake": 2,
+      "screenFlash": false,
+      "effectDuration": 500,
+      "hitEffect": "burst"
     }
   },
   "high_magic": {
     "id": "high_magic",
     "name": "高等魔法",
     "description": "强力的全体魔法攻击",
-    "type": "magical", "target": "all", "effect": "damage",
-    "power": 1.0, "mpCost": 20, "element": "ice",
-    "levelScaling": { "powerPerLevel": 0.1, "mpCostReduction": 1, "maxLevel": 10 },
+    "type": "magical",
+    "target": "all",
+    "effect": "damage",
+    "power": 1.0,
+    "mpCost": 20,
+    "element": "ice",
+    "levelScaling": {
+      "powerPerLevel": 0.1,
+      "mpCostReduction": 1,
+      "maxLevel": 10
+    },
     "vfx": {
-      "casterAnim": "cast", "color": 12616956, "particleCount": 25,
-      "hasBeam": false, "screenShake": 6, "screenFlash": true,
-      "screenFlashColor": 12616956, "effectDuration": 1000, "hitEffect": "explode"
+      "casterAnim": "cast",
+      "color": 12616956,
+      "particleCount": 25,
+      "hasBeam": false,
+      "screenShake": 6,
+      "screenFlash": true,
+      "screenFlashColor": 12616956,
+      "effectDuration": 1000,
+      "hitEffect": "explode"
     }
   },
   "zoltraak_fern": {
     "id": "zoltraak_fern",
     "name": "一般攻击魔法",
     "description": "快速释放的 Zoltraak",
-    "type": "magical", "target": "single", "effect": "damage",
-    "power": 1.1, "mpCost": 4, "element": "thunder",
-    "levelScaling": { "powerPerLevel": 0.07, "mpCostReduction": 0, "maxLevel": 10 },
+    "type": "magical",
+    "target": "single",
+    "effect": "damage",
+    "power": 1.1,
+    "mpCost": 4,
+    "element": "thunder",
+    "levelScaling": {
+      "powerPerLevel": 0.07,
+      "mpCostReduction": 0,
+      "maxLevel": 10
+    },
     "vfx": {
-      "casterAnim": "cast", "color": 8490232, "particleCount": 12,
-      "hasBeam": true, "beamColor": 8490232, "beamWidth": 3,
-      "screenShake": 3, "screenFlash": false, "effectDuration": 500, "hitEffect": "burst"
+      "casterAnim": "cast",
+      "color": 8490232,
+      "particleCount": 12,
+      "hasBeam": true,
+      "beamColor": 8490232,
+      "beamWidth": 3,
+      "screenShake": 3,
+      "screenFlash": false,
+      "effectDuration": 500,
+      "hitEffect": "burst"
     }
   },
   "rapid_magic": {
     "id": "rapid_magic",
     "name": "连续魔法",
     "description": "对单体连续释放两次魔法",
-    "type": "magical", "target": "single", "effect": "damage",
-    "power": 0.7, "mpCost": 10, "hits": 2, "element": "thunder",
-    "levelScaling": { "powerPerLevel": 0.06, "mpCostReduction": 0.5, "maxLevel": 10 },
+    "type": "magical",
+    "target": "single",
+    "effect": "damage",
+    "power": 0.7,
+    "mpCost": 10,
+    "hits": 2,
+    "element": "thunder",
+    "levelScaling": {
+      "powerPerLevel": 0.06,
+      "mpCostReduction": 0.5,
+      "maxLevel": 10
+    },
     "vfx": {
-      "casterAnim": "cast", "color": 8490232, "particleCount": 8,
-      "hasBeam": true, "beamColor": 6513393, "beamWidth": 2,
-      "screenShake": 2, "screenFlash": false, "effectDuration": 300, "hitEffect": "burst"
+      "casterAnim": "cast",
+      "color": 8490232,
+      "particleCount": 8,
+      "hasBeam": true,
+      "beamColor": 6513393,
+      "beamWidth": 2,
+      "screenShake": 2,
+      "screenFlash": false,
+      "effectDuration": 300,
+      "hitEffect": "burst"
     }
   },
   "concentrate": {
     "id": "concentrate",
     "name": "集中魔力",
     "description": "集中魔力，下次攻击伤害翻倍",
-    "type": "magical", "target": "self", "effect": "buff",
-    "power": 0, "mpCost": 6,
+    "type": "magical",
+    "target": "self",
+    "effect": "buff",
+    "power": 0,
+    "mpCost": 6,
     "buff": { "stat": "mag", "multiplier": 2.0, "duration": 1 },
-    "levelScaling": { "powerPerLevel": 0, "mpCostReduction": 0.5, "maxLevel": 5 },
+    "levelScaling": {
+      "powerPerLevel": 0,
+      "mpCostReduction": 0.5,
+      "maxLevel": 5
+    },
     "vfx": {
-      "casterAnim": "cast", "color": 6333178, "particleCount": 8,
-      "hasBeam": false, "screenShake": 0, "screenFlash": false,
-      "effectDuration": 600, "hitEffect": "none"
+      "casterAnim": "cast",
+      "color": 6333178,
+      "particleCount": 8,
+      "hasBeam": false,
+      "screenShake": 0,
+      "screenFlash": false,
+      "effectDuration": 600,
+      "hitEffect": "none"
     }
   },
   "axe_strike": {
     "id": "axe_strike",
     "name": "斧击",
     "description": "用战斧进行猛烈一击",
-    "type": "physical", "target": "single", "effect": "damage",
-    "power": 1.3, "mpCost": 3, "element": "fire",
-    "levelScaling": { "powerPerLevel": 0.1, "mpCostReduction": 0, "maxLevel": 10 },
+    "type": "physical",
+    "target": "single",
+    "effect": "damage",
+    "power": 1.3,
+    "mpCost": 3,
+    "element": "fire",
+    "levelScaling": {
+      "powerPerLevel": 0.1,
+      "mpCostReduction": 0,
+      "maxLevel": 10
+    },
     "vfx": {
-      "casterAnim": "attack", "color": 16348950, "particleCount": 6,
-      "hasBeam": false, "screenShake": 5, "screenFlash": false,
-      "effectDuration": 400, "hitEffect": "slash"
+      "casterAnim": "attack",
+      "color": 16348950,
+      "particleCount": 6,
+      "hasBeam": false,
+      "screenShake": 5,
+      "screenFlash": false,
+      "effectDuration": 400,
+      "hitEffect": "slash"
     }
   },
   "lightning_slash": {
     "id": "lightning_slash",
     "name": "闪电斩",
     "description": "全力施展的高伤害斩击",
-    "type": "physical", "target": "single", "effect": "damage",
-    "power": 2.0, "mpCost": 12, "element": "fire",
-    "statusEffect": { "type": "burn", "chance": 30, "duration": 2, "power": 0.1 },
-    "levelScaling": { "powerPerLevel": 0.12, "mpCostReduction": 0.5, "maxLevel": 10 },
+    "type": "physical",
+    "target": "single",
+    "effect": "damage",
+    "power": 2.0,
+    "mpCost": 12,
+    "element": "fire",
+    "statusEffect": {
+      "type": "burn",
+      "chance": 30,
+      "duration": 2,
+      "power": 0.1
+    },
+    "levelScaling": {
+      "powerPerLevel": 0.12,
+      "mpCostReduction": 0.5,
+      "maxLevel": 10
+    },
     "vfx": {
-      "casterAnim": "attack", "color": 16436501, "particleCount": 15,
-      "hasBeam": false, "screenShake": 8, "screenFlash": true,
-      "screenFlashColor": 16436501, "effectDuration": 600, "hitEffect": "slash"
+      "casterAnim": "attack",
+      "color": 16436501,
+      "particleCount": 15,
+      "hasBeam": false,
+      "screenShake": 8,
+      "screenFlash": true,
+      "screenFlashColor": 16436501,
+      "effectDuration": 600,
+      "hitEffect": "slash"
     }
   },
   "war_cry": {
     "id": "war_cry",
     "name": "战吼",
     "description": "提升自身攻击力，持续3回合",
-    "type": "physical", "target": "self", "effect": "buff",
-    "power": 0, "mpCost": 5,
+    "type": "physical",
+    "target": "self",
+    "effect": "buff",
+    "power": 0,
+    "mpCost": 5,
     "buff": { "stat": "atk", "multiplier": 1.5, "duration": 3 },
-    "levelScaling": { "powerPerLevel": 0, "mpCostReduction": 0.5, "maxLevel": 5 },
+    "levelScaling": {
+      "powerPerLevel": 0,
+      "mpCostReduction": 0.5,
+      "maxLevel": 5
+    },
     "vfx": {
-      "casterAnim": "attack", "color": 15684196, "particleCount": 10,
-      "hasBeam": false, "screenShake": 2, "screenFlash": false,
-      "effectDuration": 500, "hitEffect": "none"
+      "casterAnim": "attack",
+      "color": 15684196,
+      "particleCount": 10,
+      "hasBeam": false,
+      "screenShake": 2,
+      "screenFlash": false,
+      "effectDuration": 500,
+      "hitEffect": "none"
     }
   },
   "enemy_slash": {
     "id": "enemy_slash",
     "name": "利爪",
     "description": "魔族的爪击",
-    "type": "physical", "target": "single", "effect": "damage",
-    "power": 1.0, "mpCost": 0, "element": "dark",
-    "statusEffect": { "type": "bleed", "chance": 20, "duration": 2, "power": 0.08 },
+    "type": "physical",
+    "target": "single",
+    "effect": "damage",
+    "power": 1.0,
+    "mpCost": 0,
+    "element": "dark",
+    "statusEffect": {
+      "type": "bleed",
+      "chance": 20,
+      "duration": 2,
+      "power": 0.08
+    },
     "vfx": {
-      "casterAnim": "attack", "color": 15684196, "particleCount": 5,
-      "hasBeam": false, "screenShake": 3, "screenFlash": false,
-      "effectDuration": 300, "hitEffect": "slash"
+      "casterAnim": "attack",
+      "color": 15684196,
+      "particleCount": 5,
+      "hasBeam": false,
+      "screenShake": 3,
+      "screenFlash": false,
+      "effectDuration": 300,
+      "hitEffect": "slash"
     }
   },
   "dark_magic": {
     "id": "dark_magic",
     "name": "黑暗魔法",
     "description": "魔族的黑暗魔法攻击",
-    "type": "magical", "target": "single", "effect": "damage",
-    "power": 1.2, "mpCost": 0, "element": "dark",
+    "type": "magical",
+    "target": "single",
+    "effect": "damage",
+    "power": 1.2,
+    "mpCost": 0,
+    "element": "dark",
     "vfx": {
-      "casterAnim": "cast", "color": 11096567, "particleCount": 12,
-      "hasBeam": true, "beamColor": 8141037, "beamWidth": 3,
-      "screenShake": 4, "screenFlash": false, "effectDuration": 500, "hitEffect": "burst"
+      "casterAnim": "cast",
+      "color": 11096567,
+      "particleCount": 12,
+      "hasBeam": true,
+      "beamColor": 8141037,
+      "beamWidth": 3,
+      "screenShake": 4,
+      "screenFlash": false,
+      "effectDuration": 500,
+      "hitEffect": "burst"
     }
   },
   "dark_wave": {
     "id": "dark_wave",
     "name": "黑暗波动",
     "description": "对全体释放黑暗魔法",
-    "type": "magical", "target": "all", "effect": "damage",
-    "power": 0.8, "mpCost": 0, "element": "dark",
+    "type": "magical",
+    "target": "all",
+    "effect": "damage",
+    "power": 0.8,
+    "mpCost": 0,
+    "element": "dark",
     "statusEffect": { "type": "silence", "chance": 25, "duration": 1 },
     "vfx": {
-      "casterAnim": "cast", "color": 8141037, "particleCount": 20,
-      "hasBeam": false, "screenShake": 5, "screenFlash": true,
-      "screenFlashColor": 5775495, "effectDuration": 800, "hitEffect": "explode"
+      "casterAnim": "cast",
+      "color": 8141037,
+      "particleCount": 20,
+      "hasBeam": false,
+      "screenShake": 5,
+      "screenFlash": true,
+      "screenFlashColor": 5775495,
+      "effectDuration": 800,
+      "hitEffect": "explode"
     }
   },
   "regenerate": {
     "id": "regenerate",
     "name": "再生",
     "description": "恢复自身生命值",
-    "type": "magical", "target": "self", "effect": "heal",
-    "power": 0.3, "mpCost": 0,
+    "type": "magical",
+    "target": "self",
+    "effect": "heal",
+    "power": 0.3,
+    "mpCost": 0,
     "vfx": {
-      "casterAnim": "cast", "color": 4898432, "particleCount": 8,
-      "hasBeam": false, "screenShake": 0, "screenFlash": false,
-      "effectDuration": 600, "hitEffect": "none"
+      "casterAnim": "cast",
+      "color": 4898432,
+      "particleCount": 8,
+      "hasBeam": false,
+      "screenShake": 0,
+      "screenFlash": false,
+      "effectDuration": 600,
+      "hitEffect": "none"
     }
   },
   "the_end": {
     "id": "the_end",
     "name": "万物终结的魔法",
     "description": "芙莉蓮的终极魔法，对单体造成毁灭性伤害",
-    "type": "magical", "target": "single", "effect": "damage",
-    "power": 3.5, "mpCost": 0, "energyCost": 100, "isUltimate": true, "element": "ice",
+    "type": "magical",
+    "target": "single",
+    "effect": "damage",
+    "power": 3.5,
+    "mpCost": 0,
+    "energyCost": 100,
+    "isUltimate": true,
+    "element": "ice",
     "vfx": {
-      "casterAnim": "cast", "color": 9684477, "particleCount": 40,
-      "hasBeam": true, "beamColor": 12573438, "beamWidth": 8,
-      "screenShake": 12, "screenFlash": true,
-      "screenFlashColor": 14409446, "effectDuration": 1200, "hitEffect": "explode"
+      "casterAnim": "cast",
+      "color": 9684477,
+      "particleCount": 40,
+      "hasBeam": true,
+      "beamColor": 12573438,
+      "beamWidth": 8,
+      "screenShake": 12,
+      "screenFlash": true,
+      "screenFlashColor": 14409446,
+      "effectDuration": 1200,
+      "hitEffect": "explode"
     }
   },
   "barrage_magic": {
     "id": "barrage_magic",
     "name": "魔法弹幕",
     "description": "费伦的连续魔法弹幕，对全体连续攻击",
-    "type": "magical", "target": "all", "effect": "damage",
-    "power": 0.9, "mpCost": 0, "hits": 3, "energyCost": 100, "isUltimate": true, "element": "thunder",
+    "type": "magical",
+    "target": "all",
+    "effect": "damage",
+    "power": 0.9,
+    "mpCost": 0,
+    "hits": 3,
+    "energyCost": 100,
+    "isUltimate": true,
+    "element": "thunder",
     "vfx": {
-      "casterAnim": "cast", "color": 10980282, "particleCount": 30,
-      "hasBeam": true, "beamColor": 8490232, "beamWidth": 3,
-      "screenShake": 6, "screenFlash": true,
-      "screenFlashColor": 12891133, "effectDuration": 800, "hitEffect": "burst"
+      "casterAnim": "cast",
+      "color": 10980282,
+      "particleCount": 30,
+      "hasBeam": true,
+      "beamColor": 8490232,
+      "beamWidth": 3,
+      "screenShake": 6,
+      "screenFlash": true,
+      "screenFlashColor": 12891133,
+      "effectDuration": 800,
+      "hitEffect": "burst"
     }
   },
   "eisen_fist": {
     "id": "eisen_fist",
     "name": "老师的拳头",
     "description": "传承自艾泽尔的终极一击，附带眩晕",
-    "type": "physical", "target": "single", "effect": "damage",
-    "power": 4.0, "mpCost": 0, "energyCost": 100, "isUltimate": true, "element": "fire",
+    "type": "physical",
+    "target": "single",
+    "effect": "damage",
+    "power": 4.0,
+    "mpCost": 0,
+    "energyCost": 100,
+    "isUltimate": true,
+    "element": "fire",
     "statusEffect": { "type": "stun", "chance": 80, "duration": 1 },
     "vfx": {
-      "casterAnim": "attack", "color": 16498468, "particleCount": 35,
-      "hasBeam": false, "screenShake": 15, "screenFlash": true,
-      "screenFlashColor": 16708551, "effectDuration": 1000, "hitEffect": "explode"
+      "casterAnim": "attack",
+      "color": 16498468,
+      "particleCount": 35,
+      "hasBeam": false,
+      "screenShake": 15,
+      "screenFlash": true,
+      "screenFlashColor": 16708551,
+      "effectDuration": 1000,
+      "hitEffect": "explode"
     }
   },
   "servitude_scale": {
     "id": "servitude_scale",
     "name": "服従的天秤",
     "description": "阿乌拉的天秤魔法，对全体造成大量伤害并可能眩晕",
-    "type": "magical", "target": "all", "effect": "damage",
-    "power": 2.0, "mpCost": 0, "energyCost": 100, "isUltimate": true, "element": "dark",
+    "type": "magical",
+    "target": "all",
+    "effect": "damage",
+    "power": 2.0,
+    "mpCost": 0,
+    "energyCost": 100,
+    "isUltimate": true,
+    "element": "dark",
     "statusEffect": { "type": "stun", "chance": 40, "duration": 1 },
     "vfx": {
-      "casterAnim": "cast", "color": 8141037, "particleCount": 35,
-      "hasBeam": false, "screenShake": 10, "screenFlash": true,
-      "screenFlashColor": 5775495, "effectDuration": 1200, "hitEffect": "explode"
+      "casterAnim": "cast",
+      "color": 8141037,
+      "particleCount": 35,
+      "hasBeam": false,
+      "screenShake": 10,
+      "screenFlash": true,
+      "screenFlashColor": 5775495,
+      "effectDuration": 1200,
+      "hitEffect": "explode"
     }
   },
   "hero_slash": {
     "id": "hero_slash",
     "name": "勇者之剑",
     "description": "勇者辛美尔的招牌剑技",
-    "type": "physical", "target": "single", "effect": "damage",
-    "power": 1.4, "mpCost": 5, "element": "light",
-    "levelScaling": { "powerPerLevel": 0.1, "mpCostReduction": 0, "maxLevel": 10 },
+    "type": "physical",
+    "target": "single",
+    "effect": "damage",
+    "power": 1.4,
+    "mpCost": 5,
+    "element": "light",
+    "levelScaling": {
+      "powerPerLevel": 0.1,
+      "mpCostReduction": 0,
+      "maxLevel": 10
+    },
     "vfx": {
-      "casterAnim": "attack", "color": 16766720, "particleCount": 12,
-      "hasBeam": false, "screenShake": 5, "screenFlash": false,
-      "effectDuration": 450, "hitEffect": "slash"
+      "casterAnim": "attack",
+      "color": 16766720,
+      "particleCount": 12,
+      "hasBeam": false,
+      "screenShake": 5,
+      "screenFlash": false,
+      "effectDuration": 450,
+      "hitEffect": "slash"
     }
   },
   "holy_blade": {
     "id": "holy_blade",
     "name": "圣剑斩",
     "description": "注入光属性的强力斩击",
-    "type": "physical", "target": "single", "effect": "damage",
-    "power": 1.8, "mpCost": 10, "element": "light",
-    "statusEffect": { "type": "burn", "chance": 25, "duration": 2, "power": 0.08 },
-    "levelScaling": { "powerPerLevel": 0.12, "mpCostReduction": 0.5, "maxLevel": 10 },
+    "type": "physical",
+    "target": "single",
+    "effect": "damage",
+    "power": 1.8,
+    "mpCost": 10,
+    "element": "light",
+    "statusEffect": {
+      "type": "burn",
+      "chance": 25,
+      "duration": 2,
+      "power": 0.08
+    },
+    "levelScaling": {
+      "powerPerLevel": 0.12,
+      "mpCostReduction": 0.5,
+      "maxLevel": 10
+    },
     "vfx": {
-      "casterAnim": "attack", "color": 16776960, "particleCount": 18,
-      "hasBeam": true, "beamColor": 16766720, "beamWidth": 5,
-      "screenShake": 7, "screenFlash": true,
-      "screenFlashColor": 16777164, "effectDuration": 650, "hitEffect": "slash"
+      "casterAnim": "attack",
+      "color": 16776960,
+      "particleCount": 18,
+      "hasBeam": true,
+      "beamColor": 16766720,
+      "beamWidth": 5,
+      "screenShake": 7,
+      "screenFlash": true,
+      "screenFlashColor": 16777164,
+      "effectDuration": 650,
+      "hitEffect": "slash"
     }
   },
   "inspire": {
     "id": "inspire",
     "name": "鼓舞",
     "description": "提升全队攻击力，持续2回合",
-    "type": "physical", "target": "ally_all", "effect": "buff",
-    "power": 0, "mpCost": 8,
+    "type": "physical",
+    "target": "ally_all",
+    "effect": "buff",
+    "power": 0,
+    "mpCost": 8,
     "buff": { "stat": "atk", "multiplier": 1.3, "duration": 2 },
-    "levelScaling": { "powerPerLevel": 0, "mpCostReduction": 0.5, "maxLevel": 5 },
+    "levelScaling": {
+      "powerPerLevel": 0,
+      "mpCostReduction": 0.5,
+      "maxLevel": 5
+    },
     "vfx": {
-      "casterAnim": "cast", "color": 16766720, "particleCount": 15,
-      "hasBeam": false, "screenShake": 0, "screenFlash": false,
-      "effectDuration": 600, "hitEffect": "none"
+      "casterAnim": "cast",
+      "color": 16766720,
+      "particleCount": 15,
+      "hasBeam": false,
+      "screenShake": 0,
+      "screenFlash": false,
+      "effectDuration": 600,
+      "hitEffect": "none"
     }
   },
   "hero_final": {
     "id": "hero_final",
     "name": "勇者的最终一击",
     "description": "汇聚一切力量的终极斩击",
-    "type": "physical", "target": "single", "effect": "damage",
-    "power": 4.5, "mpCost": 0, "energyCost": 100, "isUltimate": true, "element": "light",
+    "type": "physical",
+    "target": "single",
+    "effect": "damage",
+    "power": 4.5,
+    "mpCost": 0,
+    "energyCost": 100,
+    "isUltimate": true,
+    "element": "light",
     "vfx": {
-      "casterAnim": "attack", "color": 16776960, "particleCount": 45,
-      "hasBeam": true, "beamColor": 16777164, "beamWidth": 10,
-      "screenShake": 15, "screenFlash": true,
-      "screenFlashColor": 16777215, "effectDuration": 1300, "hitEffect": "explode"
+      "casterAnim": "attack",
+      "color": 16776960,
+      "particleCount": 45,
+      "hasBeam": true,
+      "beamColor": 16777164,
+      "beamWidth": 10,
+      "screenShake": 15,
+      "screenFlash": true,
+      "screenFlashColor": 16777215,
+      "effectDuration": 1300,
+      "hitEffect": "explode"
     }
   },
   "heal_light": {
     "id": "heal_light",
     "name": "治愈之光",
     "description": "回复单体生命值",
-    "type": "magical", "target": "ally_single", "effect": "heal",
-    "power": 1.5, "mpCost": 8,
-    "levelScaling": { "powerPerLevel": 0.1, "mpCostReduction": 0.5, "maxLevel": 10 },
+    "type": "magical",
+    "target": "ally_single",
+    "effect": "heal",
+    "power": 1.5,
+    "mpCost": 8,
+    "levelScaling": {
+      "powerPerLevel": 0.1,
+      "mpCostReduction": 0.5,
+      "maxLevel": 10
+    },
     "vfx": {
-      "casterAnim": "cast", "color": 4898432, "particleCount": 10,
-      "hasBeam": false, "screenShake": 0, "screenFlash": false,
-      "effectDuration": 500, "hitEffect": "none"
+      "casterAnim": "cast",
+      "color": 4898432,
+      "particleCount": 10,
+      "hasBeam": false,
+      "screenShake": 0,
+      "screenFlash": false,
+      "effectDuration": 500,
+      "hitEffect": "none"
     }
   },
   "purify": {
     "id": "purify",
     "name": "净化",
     "description": "清除单体负面状态并回复少量HP",
-    "type": "magical", "target": "ally_single", "effect": "heal",
-    "power": 0.5, "mpCost": 6,
-    "levelScaling": { "powerPerLevel": 0.05, "mpCostReduction": 0.5, "maxLevel": 5 },
+    "type": "magical",
+    "target": "ally_single",
+    "effect": "heal",
+    "power": 0.5,
+    "mpCost": 6,
+    "levelScaling": {
+      "powerPerLevel": 0.05,
+      "mpCostReduction": 0.5,
+      "maxLevel": 5
+    },
     "vfx": {
-      "casterAnim": "cast", "color": 16776960, "particleCount": 12,
-      "hasBeam": false, "screenShake": 0, "screenFlash": false,
-      "effectDuration": 500, "hitEffect": "none"
+      "casterAnim": "cast",
+      "color": 16776960,
+      "particleCount": 12,
+      "hasBeam": false,
+      "screenShake": 0,
+      "screenFlash": false,
+      "effectDuration": 500,
+      "hitEffect": "none"
     }
   },
   "holy_barrier": {
     "id": "holy_barrier",
     "name": "圣光屏障",
     "description": "为全队施加护盾，吸收伤害",
-    "type": "magical", "target": "ally_all", "effect": "shield",
-    "power": 1.0, "mpCost": 15,
-    "levelScaling": { "powerPerLevel": 0.08, "mpCostReduction": 1, "maxLevel": 10 },
+    "type": "magical",
+    "target": "ally_all",
+    "effect": "shield",
+    "power": 1.0,
+    "mpCost": 15,
+    "levelScaling": {
+      "powerPerLevel": 0.08,
+      "mpCostReduction": 1,
+      "maxLevel": 10
+    },
     "vfx": {
-      "casterAnim": "cast", "color": 16766720, "particleCount": 20,
-      "hasBeam": false, "screenShake": 0, "screenFlash": true,
-      "screenFlashColor": 16777164, "effectDuration": 700, "hitEffect": "none"
+      "casterAnim": "cast",
+      "color": 16766720,
+      "particleCount": 20,
+      "hasBeam": false,
+      "screenShake": 0,
+      "screenFlash": true,
+      "screenFlashColor": 16777164,
+      "effectDuration": 700,
+      "hitEffect": "none"
     }
   },
   "miracle_heal": {
     "id": "miracle_heal",
     "name": "奇迹治愈",
     "description": "全队大量回复HP并清除所有负面状态",
-    "type": "magical", "target": "ally_all", "effect": "heal",
-    "power": 2.5, "mpCost": 0, "energyCost": 100, "isUltimate": true,
+    "type": "magical",
+    "target": "ally_all",
+    "effect": "heal",
+    "power": 2.5,
+    "mpCost": 0,
+    "energyCost": 100,
+    "isUltimate": true,
     "vfx": {
-      "casterAnim": "cast", "color": 4898432, "particleCount": 35,
-      "hasBeam": false, "screenShake": 0, "screenFlash": true,
-      "screenFlashColor": 16777164, "effectDuration": 1000, "hitEffect": "none"
+      "casterAnim": "cast",
+      "color": 4898432,
+      "particleCount": 35,
+      "hasBeam": false,
+      "screenShake": 0,
+      "screenFlash": true,
+      "screenFlashColor": 16777164,
+      "effectDuration": 1000,
+      "hitEffect": "none"
     }
   },
   "iron_fist": {
     "id": "iron_fist",
     "name": "铁拳",
     "description": "艾泽尔的标志性拳击",
-    "type": "physical", "target": "single", "effect": "damage",
-    "power": 1.5, "mpCost": 4, "element": "none",
-    "levelScaling": { "powerPerLevel": 0.1, "mpCostReduction": 0, "maxLevel": 10 },
+    "type": "physical",
+    "target": "single",
+    "effect": "damage",
+    "power": 1.5,
+    "mpCost": 4,
+    "element": "none",
+    "levelScaling": {
+      "powerPerLevel": 0.1,
+      "mpCostReduction": 0,
+      "maxLevel": 10
+    },
     "vfx": {
-      "casterAnim": "attack", "color": 12632256, "particleCount": 8,
-      "hasBeam": false, "screenShake": 6, "screenFlash": false,
-      "effectDuration": 400, "hitEffect": "burst"
+      "casterAnim": "attack",
+      "color": 12632256,
+      "particleCount": 8,
+      "hasBeam": false,
+      "screenShake": 6,
+      "screenFlash": false,
+      "effectDuration": 400,
+      "hitEffect": "burst"
     }
   },
   "shield_wall": {
     "id": "shield_wall",
     "name": "盾墙",
     "description": "大幅提升自身防御，持续2回合",
-    "type": "physical", "target": "self", "effect": "buff",
-    "power": 0, "mpCost": 5,
+    "type": "physical",
+    "target": "self",
+    "effect": "buff",
+    "power": 0,
+    "mpCost": 5,
     "buff": { "stat": "def", "multiplier": 2.0, "duration": 2 },
-    "levelScaling": { "powerPerLevel": 0, "mpCostReduction": 0.5, "maxLevel": 5 },
+    "levelScaling": {
+      "powerPerLevel": 0,
+      "mpCostReduction": 0.5,
+      "maxLevel": 5
+    },
     "vfx": {
-      "casterAnim": "cast", "color": 12632256, "particleCount": 6,
-      "hasBeam": false, "screenShake": 2, "screenFlash": false,
-      "effectDuration": 400, "hitEffect": "none"
+      "casterAnim": "cast",
+      "color": 12632256,
+      "particleCount": 6,
+      "hasBeam": false,
+      "screenShake": 2,
+      "screenFlash": false,
+      "effectDuration": 400,
+      "hitEffect": "none"
     }
   },
   "provoke": {
     "id": "provoke",
     "name": "挑衅",
     "description": "嘲讽敌人并降低其攻击力",
-    "type": "physical", "target": "single", "effect": "debuff",
-    "power": 0.3, "mpCost": 4,
+    "type": "physical",
+    "target": "single",
+    "effect": "debuff",
+    "power": 0.3,
+    "mpCost": 4,
     "buff": { "stat": "atk", "multiplier": 0.7, "duration": 2 },
-    "levelScaling": { "powerPerLevel": 0.03, "mpCostReduction": 0, "maxLevel": 5 },
+    "levelScaling": {
+      "powerPerLevel": 0.03,
+      "mpCostReduction": 0,
+      "maxLevel": 5
+    },
     "vfx": {
-      "casterAnim": "attack", "color": 15684196, "particleCount": 5,
-      "hasBeam": false, "screenShake": 3, "screenFlash": false,
-      "effectDuration": 350, "hitEffect": "burst"
+      "casterAnim": "attack",
+      "color": 15684196,
+      "particleCount": 5,
+      "hasBeam": false,
+      "screenShake": 3,
+      "screenFlash": false,
+      "effectDuration": 350,
+      "hitEffect": "burst"
     }
   },
   "earth_breaker": {
     "id": "earth_breaker",
     "name": "大地粉碎",
     "description": "艾泽尔的终极一击，对全体造成物理伤害",
-    "type": "physical", "target": "all", "effect": "damage",
-    "power": 3.0, "mpCost": 0, "energyCost": 100, "isUltimate": true, "element": "none",
+    "type": "physical",
+    "target": "all",
+    "effect": "damage",
+    "power": 3.0,
+    "mpCost": 0,
+    "energyCost": 100,
+    "isUltimate": true,
+    "element": "none",
     "statusEffect": { "type": "stun", "chance": 50, "duration": 1 },
     "vfx": {
-      "casterAnim": "attack", "color": 12632256, "particleCount": 40,
-      "hasBeam": false, "screenShake": 18, "screenFlash": true,
-      "screenFlashColor": 16777215, "effectDuration": 1100, "hitEffect": "explode"
+      "casterAnim": "attack",
+      "color": 12632256,
+      "particleCount": 40,
+      "hasBeam": false,
+      "screenShake": 18,
+      "screenFlash": true,
+      "screenFlashColor": 16777215,
+      "effectDuration": 1100,
+      "hitEffect": "explode"
     }
   },
   "thunder_bolt": {
     "id": "thunder_bolt",
     "name": "雷击",
     "description": "召唤雷电攻击单体",
-    "type": "magical", "target": "single", "effect": "damage",
-    "power": 1.4, "mpCost": 6, "element": "thunder",
-    "levelScaling": { "powerPerLevel": 0.09, "mpCostReduction": 0, "maxLevel": 10 },
+    "type": "magical",
+    "target": "single",
+    "effect": "damage",
+    "power": 1.4,
+    "mpCost": 6,
+    "element": "thunder",
+    "levelScaling": {
+      "powerPerLevel": 0.09,
+      "mpCostReduction": 0,
+      "maxLevel": 10
+    },
     "vfx": {
-      "casterAnim": "cast", "color": 16436501, "particleCount": 14,
-      "hasBeam": true, "beamColor": 16436501, "beamWidth": 4,
-      "screenShake": 5, "screenFlash": true,
-      "screenFlashColor": 16776960, "effectDuration": 500, "hitEffect": "burst"
+      "casterAnim": "cast",
+      "color": 16436501,
+      "particleCount": 14,
+      "hasBeam": true,
+      "beamColor": 16436501,
+      "beamWidth": 4,
+      "screenShake": 5,
+      "screenFlash": true,
+      "screenFlashColor": 16776960,
+      "effectDuration": 500,
+      "hitEffect": "burst"
     }
   },
   "arcane_blast": {
     "id": "arcane_blast",
     "name": "秘术爆裂",
     "description": "高等秘术，对全体造成大量魔法伤害",
-    "type": "magical", "target": "all", "effect": "damage",
-    "power": 1.2, "mpCost": 22, "element": "thunder",
-    "levelScaling": { "powerPerLevel": 0.1, "mpCostReduction": 1, "maxLevel": 10 },
+    "type": "magical",
+    "target": "all",
+    "effect": "damage",
+    "power": 1.2,
+    "mpCost": 22,
+    "element": "thunder",
+    "levelScaling": {
+      "powerPerLevel": 0.1,
+      "mpCostReduction": 1,
+      "maxLevel": 10
+    },
     "vfx": {
-      "casterAnim": "cast", "color": 8900331, "particleCount": 28,
-      "hasBeam": false, "screenShake": 8, "screenFlash": true,
-      "screenFlashColor": 8900331, "effectDuration": 900, "hitEffect": "explode"
+      "casterAnim": "cast",
+      "color": 8900331,
+      "particleCount": 28,
+      "hasBeam": false,
+      "screenShake": 8,
+      "screenFlash": true,
+      "screenFlashColor": 8900331,
+      "effectDuration": 900,
+      "hitEffect": "explode"
     }
   },
   "mana_surge": {
     "id": "mana_surge",
     "name": "魔力涌动",
     "description": "提升自身魔法力，持续3回合",
-    "type": "magical", "target": "self", "effect": "buff",
-    "power": 0, "mpCost": 8,
+    "type": "magical",
+    "target": "self",
+    "effect": "buff",
+    "power": 0,
+    "mpCost": 8,
     "buff": { "stat": "mag", "multiplier": 1.6, "duration": 3 },
-    "levelScaling": { "powerPerLevel": 0, "mpCostReduction": 0.5, "maxLevel": 5 },
+    "levelScaling": {
+      "powerPerLevel": 0,
+      "mpCostReduction": 0.5,
+      "maxLevel": 5
+    },
     "vfx": {
-      "casterAnim": "cast", "color": 8900331, "particleCount": 12,
-      "hasBeam": false, "screenShake": 0, "screenFlash": false,
-      "effectDuration": 500, "hitEffect": "none"
+      "casterAnim": "cast",
+      "color": 8900331,
+      "particleCount": 12,
+      "hasBeam": false,
+      "screenShake": 0,
+      "screenFlash": false,
+      "effectDuration": 500,
+      "hitEffect": "none"
     }
   },
   "ancient_sorcery": {
     "id": "ancient_sorcery",
     "name": "古代魔法",
     "description": "赛莉耶掌握的失传古代魔法，毁灭性的全体攻击",
-    "type": "magical", "target": "all", "effect": "damage",
-    "power": 3.0, "mpCost": 0, "energyCost": 100, "isUltimate": true, "element": "thunder",
+    "type": "magical",
+    "target": "all",
+    "effect": "damage",
+    "power": 3.0,
+    "mpCost": 0,
+    "energyCost": 100,
+    "isUltimate": true,
+    "element": "thunder",
     "statusEffect": { "type": "silence", "chance": 60, "duration": 2 },
     "vfx": {
-      "casterAnim": "cast", "color": 2263842, "particleCount": 50,
-      "hasBeam": false, "screenShake": 14, "screenFlash": true,
-      "screenFlashColor": 8900331, "effectDuration": 1400, "hitEffect": "explode"
+      "casterAnim": "cast",
+      "color": 2263842,
+      "particleCount": 50,
+      "hasBeam": false,
+      "screenShake": 14,
+      "screenFlash": true,
+      "screenFlashColor": 8900331,
+      "effectDuration": 1400,
+      "hitEffect": "explode"
+    }
+  },
+
+  "slash_basic": {
+    "id": "slash_basic",
+    "name": "斩击",
+    "description": "基础的剑术斩击",
+    "type": "physical",
+    "target": "single",
+    "effect": "damage",
+    "power": 1.0,
+    "mpCost": 3,
+    "element": "none",
+    "levelScaling": {
+      "powerPerLevel": 0.06,
+      "mpCostReduction": 0,
+      "maxLevel": 8
+    },
+    "vfx": {
+      "casterAnim": "attack",
+      "color": 11184810,
+      "particleCount": 8,
+      "hasBeam": false,
+      "screenShake": 2,
+      "screenFlash": false,
+      "effectDuration": 400,
+      "hitEffect": "burst"
+    }
+  },
+  "guard_stance": {
+    "id": "guard_stance",
+    "name": "防御姿态",
+    "description": "提升自身防御力，持续2回合",
+    "type": "physical",
+    "target": "self",
+    "effect": "buff",
+    "power": 0,
+    "mpCost": 4,
+    "buff": { "stat": "def", "multiplier": 1.4, "duration": 2 },
+    "levelScaling": { "powerPerLevel": 0, "mpCostReduction": 0, "maxLevel": 5 },
+    "vfx": {
+      "casterAnim": "cast",
+      "color": 6726039,
+      "particleCount": 8,
+      "hasBeam": false,
+      "screenShake": 0,
+      "screenFlash": false,
+      "effectDuration": 400,
+      "hitEffect": "none"
+    }
+  },
+  "power_strike": {
+    "id": "power_strike",
+    "name": "强力一击",
+    "description": "蓄力后的重斩，威力较高",
+    "type": "physical",
+    "target": "single",
+    "effect": "damage",
+    "power": 1.5,
+    "mpCost": 0,
+    "energyCost": 100,
+    "isUltimate": true,
+    "element": "none",
+    "vfx": {
+      "casterAnim": "attack",
+      "color": 16750848,
+      "particleCount": 15,
+      "hasBeam": false,
+      "screenShake": 5,
+      "screenFlash": true,
+      "screenFlashColor": 16750848,
+      "effectDuration": 600,
+      "hitEffect": "explode"
+    }
+  },
+  "magic_arrow": {
+    "id": "magic_arrow",
+    "name": "魔法箭",
+    "description": "基础的魔法飞弹",
+    "type": "magical",
+    "target": "single",
+    "effect": "damage",
+    "power": 0.9,
+    "mpCost": 3,
+    "element": "none",
+    "levelScaling": {
+      "powerPerLevel": 0.05,
+      "mpCostReduction": 0,
+      "maxLevel": 8
+    },
+    "vfx": {
+      "casterAnim": "cast",
+      "color": 10066329,
+      "particleCount": 8,
+      "hasBeam": true,
+      "beamColor": 10066329,
+      "beamWidth": 2,
+      "screenShake": 1,
+      "screenFlash": false,
+      "effectDuration": 400,
+      "hitEffect": "burst"
+    }
+  },
+  "wind_blast": {
+    "id": "wind_blast",
+    "name": "风刃术",
+    "description": "释放全体风属性魔法攻击",
+    "type": "magical",
+    "target": "all",
+    "effect": "damage",
+    "power": 1.2,
+    "mpCost": 0,
+    "energyCost": 100,
+    "isUltimate": true,
+    "element": "none",
+    "vfx": {
+      "casterAnim": "cast",
+      "color": 6750054,
+      "particleCount": 20,
+      "hasBeam": false,
+      "screenShake": 5,
+      "screenFlash": true,
+      "screenFlashColor": 6750054,
+      "effectDuration": 800,
+      "hitEffect": "explode"
     }
   }
 }

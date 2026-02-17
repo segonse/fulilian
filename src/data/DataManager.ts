@@ -13,13 +13,15 @@ import type {
   GachaPoolDef,
   DialogueScript,
   EquipSetDef,
-} from './types.new';
+} from "./types.new";
 
 // JSON 导入
-import charactersData from './tables/characters.json';
-import skillsData from './tables/skills.json';
-import enemiesData from './tables/enemies.json';
-import stagesData from './tables/stages.json';
+import charactersData from "./tables/characters.json";
+import skillsData from "./tables/skills.json";
+import enemiesData from "./tables/enemies.json";
+import stagesData from "./tables/stages.json";
+import dialoguesData from "./tables/dialogues.json";
+import equipmentData from "./tables/equipment.json";
 
 // ===== 内部数据结构 =====
 
@@ -61,18 +63,19 @@ class DataManagerClass {
     this._loadSkills();
     this._loadEnemies();
     this._loadStages();
-    // 装备和道具暂用旧数据，后续迁移为 JSON
-    // this._loadEquipments();
-    // this._loadItems();
+    this._loadDialogues();
+    this._loadEquipments();
 
     this._initialized = true;
     console.log(
       `📊 DataManager 初始化完成: ` +
-      `${this._characters.size} 角色, ` +
-      `${this._skills.size} 技能, ` +
-      `${this._enemyGroups.size} 敌人组, ` +
-      `${this._stages.size} 关卡, ` +
-      `${this._chapters.length} 章节`
+        `${this._characters.size} 角色, ` +
+        `${this._skills.size} 技能, ` +
+        `${this._enemyGroups.size} 敌人组, ` +
+        `${this._stages.size} 关卡, ` +
+        `${this._chapters.length} 章节, ` +
+        `${this._dialogues.size} 对话, ` +
+        `${this._equipments.size} 装备`,
     );
   }
 
@@ -87,15 +90,15 @@ class DataManagerClass {
   }
 
   getCharactersByRarity(rarity: string): CharacterDef[] {
-    return this.getAllCharacters().filter(c => c.rarity === rarity);
+    return this.getAllCharacters().filter((c) => c.rarity === rarity);
   }
 
   getCharactersByElement(element: string): CharacterDef[] {
-    return this.getAllCharacters().filter(c => c.element === element);
+    return this.getAllCharacters().filter((c) => c.element === element);
   }
 
   getCharactersByRole(role: string): CharacterDef[] {
-    return this.getAllCharacters().filter(c => c.role === role);
+    return this.getAllCharacters().filter((c) => c.role === role);
   }
 
   // ===== 技能查询 =====
@@ -117,7 +120,7 @@ class DataManagerClass {
     const char = this._characters.get(charId);
     if (!char) return [];
     return char.skills
-      .map(sid => this._skills.get(sid))
+      .map((sid) => this._skills.get(sid))
       .filter((s): s is SkillDef => s !== undefined);
   }
 
@@ -142,7 +145,7 @@ class DataManagerClass {
   }
 
   getChapter(id: string): ChapterDef | undefined {
-    return this._chapters.find(c => c.id === id);
+    return this._chapters.find((c) => c.id === id);
   }
 
   getAllChapters(): ChapterDef[] {
@@ -153,7 +156,7 @@ class DataManagerClass {
     const chapter = this.getChapter(chapterId);
     if (!chapter) return [];
     return chapter.stages
-      .map(sid => this._stages.get(sid))
+      .map((sid) => this._stages.get(sid))
       .filter((s): s is StageDef => s !== undefined);
   }
 
@@ -254,6 +257,20 @@ class DataManagerClass {
     this._chapters = data.chapters;
     for (const [id, stage] of Object.entries(data.stages)) {
       this._stages.set(id, stage);
+    }
+  }
+
+  private _loadDialogues(): void {
+    const data = dialoguesData as unknown as Record<string, DialogueScript>;
+    for (const [id, script] of Object.entries(data)) {
+      this._dialogues.set(id, script);
+    }
+  }
+
+  private _loadEquipments(): void {
+    const data = equipmentData as unknown as Record<string, EquipmentDef>;
+    for (const [id, eq] of Object.entries(data)) {
+      this._equipments.set(id, eq);
     }
   }
 }

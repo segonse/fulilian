@@ -1,19 +1,22 @@
 // 标题画面 — 游戏启动首屏 + 存档选择
-import { Container, Graphics, Text } from 'pixi.js';
-import gsap from 'gsap';
-import type { GameScene } from '../core/SceneManager.new';
-import { GameApp } from '../core/GameApp';
-import { SaveManager } from '../core/SaveManager';
-import { Theme } from '../ui/theme/Theme';
+import { Container, Graphics, Text } from "pixi.js";
+import gsap from "gsap";
+import type { GameScene } from "../core/SceneManager";
+import { GameApp } from "../core/GameApp";
+import { SaveManager } from "../core/SaveManager";
+import { Theme } from "../ui/theme/Theme";
 
 export class TitleScreen implements GameScene {
-  name = 'title';
+  name = "title";
   container = new Container();
 
   private _particles: { g: Graphics; vx: number; vy: number }[] = [];
 
   async init(): Promise<void> {
     const { width: W, height: H } = GameApp.instance;
+
+    // BGM
+    GameApp.instance.audio.playBgm("title");
 
     // 背景
     const bg = new Graphics();
@@ -49,7 +52,7 @@ export class TitleScreen implements GameScene {
 
     // 标题
     const title = new Text({
-      text: '葬送的芙莉蓮',
+      text: "葬送的芙莉蓮",
       style: {
         fontFamily: Theme.fonts.display,
         fontSize: 48,
@@ -70,7 +73,7 @@ export class TitleScreen implements GameScene {
 
     // 副标题
     const subtitle = new Text({
-      text: '— 魔法之旅 RPG —',
+      text: "— 魔法之旅 RPG —",
       style: {
         fontFamily: Theme.fonts.body,
         fontSize: 18,
@@ -84,35 +87,52 @@ export class TitleScreen implements GameScene {
     this.container.addChild(subtitle);
 
     // 入场动画
-    gsap.to(title, { alpha: 1, y: H * 0.25, duration: 1.2, ease: 'power2.out' });
-    gsap.to(subtitle, { alpha: 1, duration: 1, delay: 0.5, ease: 'power2.out' });
+    gsap.to(title, {
+      alpha: 1,
+      y: H * 0.25,
+      duration: 1.2,
+      ease: "power2.out",
+    });
+    gsap.to(subtitle, {
+      alpha: 1,
+      duration: 1,
+      delay: 0.5,
+      ease: "power2.out",
+    });
 
     // 按钮区域
     const btnY = H * 0.52;
     const btnGap = 60;
 
     // 新游戏按钮
-    this._createButton('新游戏', W / 2, btnY, 0.7, () => {
+    this._createButton("新游戏", W / 2, btnY, 0.7, () => {
       this._startNewGame();
     });
 
     // 继续游戏（有存档时才显示）
-    const hasSave = SaveManager.hasAutoSave() ||
-      SaveManager.getSlotSummaries().some(s => s !== null);
+    const hasSave =
+      SaveManager.hasAutoSave() ||
+      SaveManager.getSlotSummaries().some((s) => s !== null);
     if (hasSave) {
-      this._createButton('继续游戏', W / 2, btnY + btnGap, 0.9, () => {
+      this._createButton("继续游戏", W / 2, btnY + btnGap, 0.9, () => {
         this._continueGame();
       });
     }
 
     // 存档管理
-    this._createButton('存档管理', W / 2, btnY + btnGap * (hasSave ? 2 : 1), hasSave ? 1.1 : 0.9, () => {
-      this._showSaveSlots();
-    });
+    this._createButton(
+      "存档管理",
+      W / 2,
+      btnY + btnGap * (hasSave ? 2 : 1),
+      hasSave ? 1.1 : 0.9,
+      () => {
+        this._showSaveSlots();
+      },
+    );
 
     // 版本号
     const ver = new Text({
-      text: 'v0.3.0 — Phase 3 Architecture',
+      text: "v0.4.0 — 编队增强 & 音频合成",
       style: {
         fontFamily: Theme.fonts.body,
         fontSize: 12,
@@ -145,7 +165,13 @@ export class TitleScreen implements GameScene {
 
   // ===== 按钮工厂 =====
 
-  private _createButton(label: string, x: number, y: number, delay: number, onClick: () => void): void {
+  private _createButton(
+    label: string,
+    x: number,
+    y: number,
+    delay: number,
+    onClick: () => void,
+  ): void {
     const btnW = 220;
     const btnH = 44;
     const btn = new Container();
@@ -170,21 +196,21 @@ export class TitleScreen implements GameScene {
     txt.anchor.set(0.5);
     btn.addChild(txt);
 
-    btn.eventMode = 'static';
-    btn.cursor = 'pointer';
+    btn.eventMode = "static";
+    btn.cursor = "pointer";
     btn.alpha = 0;
 
-    btn.on('pointerover', () => {
+    btn.on("pointerover", () => {
       gsap.to(bg, { alpha: 0.9, duration: 0.15 });
       gsap.to(btn.scale, { x: 1.05, y: 1.05, duration: 0.15 });
     });
-    btn.on('pointerout', () => {
+    btn.on("pointerout", () => {
       gsap.to(bg, { alpha: 0.6, duration: 0.15 });
       gsap.to(btn.scale, { x: 1, y: 1, duration: 0.15 });
     });
-    btn.on('pointertap', onClick);
+    btn.on("pointertap", onClick);
 
-    gsap.to(btn, { alpha: 1, duration: 0.6, delay, ease: 'power2.out' });
+    gsap.to(btn, { alpha: 1, duration: 0.6, delay, ease: "power2.out" });
 
     this.container.addChild(btn);
   }
@@ -193,7 +219,10 @@ export class TitleScreen implements GameScene {
 
   private async _startNewGame(): Promise<void> {
     SaveManager.createNew(0);
-    await GameApp.instance.scenes.switchTo('lobby', { type: 'fade', duration: 0.5 });
+    await GameApp.instance.scenes.switchTo("lobby", {
+      type: "fade",
+      duration: 0.5,
+    });
   }
 
   private async _continueGame(): Promise<void> {
@@ -203,19 +232,22 @@ export class TitleScreen implements GameScene {
     } else {
       // 加载第一个有效槽位
       const slots = SaveManager.getSlotSummaries();
-      const validSlot = slots.findIndex(s => s !== null);
+      const validSlot = slots.findIndex((s) => s !== null);
       if (validSlot >= 0) SaveManager.load(validSlot);
       else {
         SaveManager.createNew(0);
       }
     }
-    await GameApp.instance.scenes.switchTo('lobby', { type: 'fade', duration: 0.5 });
+    await GameApp.instance.scenes.switchTo("lobby", {
+      type: "fade",
+      duration: 0.5,
+    });
   }
 
   private _showSaveSlots(): void {
     // 简易存档槽选择（后续可升级为完整的 SaveScreen）
     const slots = SaveManager.getSlotSummaries();
-    let msg = '存档槽:\n';
+    let msg = "存档槽:\n";
     slots.forEach((s, i) => {
       if (s) {
         const time = new Date(s.savedAt).toLocaleString();

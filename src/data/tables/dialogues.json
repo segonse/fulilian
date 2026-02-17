@@ -1,0 +1,80 @@
+{
+  "prologue": {
+    "id": "prologue",
+    "background": "forest",
+    "lines": [
+      { "speaker": "", "text": "——北方大陆，中央都市以北的森林小径。" },
+      { "speaker": "芙莉蓮", "speakerId": "frieren", "speakerPosition": "left", "text": "这条路我以前走过。大概是……八十年前的事了。" },
+      { "speaker": "费伦", "speakerId": "fern", "speakerPosition": "right", "text": "师父，请集中注意力。前方似乎有魔族的气息。" },
+      { "speaker": "修塔尔克", "speakerId": "stark", "speakerPosition": "right", "text": "呃……数量好像不少。我、我没有在害怕啊！", "emotion": "nervous" },
+      { "speaker": "芙莉蓮", "speakerId": "frieren", "speakerPosition": "left", "text": "放心吧，只是普通的魔族士兵而已。", "emotion": "calm" },
+      { "speaker": "", "text": "一行人警惕地向前走去——" }
+    ]
+  },
+  "after_1_1": {
+    "id": "after_1_1",
+    "background": "forest",
+    "lines": [
+      { "speaker": "费伦", "speakerId": "fern", "speakerPosition": "right", "text": "已经全部解决了。师父，我们继续前进吧。" },
+      { "speaker": "芙莉蓮", "speakerId": "frieren", "speakerPosition": "left", "text": "嗯。不过……这些魔族士兵的装备比以前更好了。" },
+      { "speaker": "芙莉蓮", "speakerId": "frieren", "speakerPosition": "left", "text": "看来前方会有更强的敌人。大家做好准备。" }
+    ]
+  },
+  "before_boss": {
+    "id": "before_boss",
+    "background": "castle_wall",
+    "lines": [
+      { "speaker": "", "text": "阿乌拉的城堡近在眼前，黑色的尖塔刺破夜空。", "effect": "fadeIn" },
+      { "speaker": "修塔尔克", "speakerId": "stark", "speakerPosition": "right", "text": "这座城堡……比艾泽尔师父描述的还要大。" },
+      { "speaker": "费伦", "speakerId": "fern", "speakerPosition": "right", "text": "能感受到强大的魔力波动。守卫的数量也很多。" },
+      { "speaker": "芙莉蓮", "speakerId": "frieren", "speakerPosition": "left", "text": "阿乌拉……「服从的阿乌拉」。她的七崩贤之名不是白来的。" },
+      { "speaker": "芙莉蓮", "speakerId": "frieren", "speakerPosition": "left", "text": "不过，我已经不是八十年前的我了。走吧。", "emotion": "determined" }
+    ]
+  },
+  "before_aura": {
+    "id": "before_aura",
+    "background": "castle",
+    "lines": [
+      { "speaker": "", "text": "城堡最深处的王座之间。阿乌拉端坐在黑暗的王座上。", "effect": "fadeIn" },
+      { "speaker": "阿乌拉", "speakerId": "aura", "speakerPosition": "right", "text": "呵……千年的大魔法使，亲自来找我了。", "emotion": "smirk" },
+      { "speaker": "阿乌拉", "speakerId": "aura", "speakerPosition": "right", "text": "我的「服从之石环」，连魔族都无法抵抗。你觉得人类能做到吗？" },
+      { "speaker": "芙莉蓮", "speakerId": "frieren", "speakerPosition": "left", "text": "来试试看吧。" },
+      { "speaker": "", "text": "战斗开始——", "effect": "flash" }
+    ]
+  },
+  "after_aura": {
+    "id": "after_aura",
+    "background": "castle",
+    "lines": [
+      { "speaker": "阿乌拉", "speakerId": "aura", "speakerPosition": "right", "text": "不可能……我的魔力明明……", "emotion": "shock" },
+      { "speaker": "芙莉蓮", "speakerId": "frieren", "speakerPosition": "left", "text": "「服从之石环」的胜负取决于双方魔力的大小对比。" },
+      { "speaker": "芙莉蓮", "speakerId": "frieren", "speakerPosition": "left", "text": "而我在这八十年里，一直在隐藏自己的魔力。这就是答案。" },
+      { "speaker": "", "text": "阿乌拉倒下了。第一章完结。" },
+      { "speaker": "", "text": "芙莉蓮一行继续向北方进发——", "effect": "fadeOut" }
+    ]
+  },
+  "before_qual": {
+    "id": "before_qual",
+    "background": "ruins",
+    "lines": [
+      { "speaker": "", "text": "要塞深处，散布着紫色的魔力光芒。", "effect": "fadeIn" },
+      { "speaker": "费伦", "speakerId": "fern", "speakerPosition": "right", "text": "这里的魔力浓度异常高……小心。" },
+      { "speaker": "奎尔", "speakerId": "qual", "speakerPosition": "right", "text": "哦？有客人来了。很久没有这么有趣的猎物了。", "emotion": "amused" },
+      { "speaker": "芙莉蓮", "speakerId": "frieren", "speakerPosition": "left", "text": "奎尔……我记得你。你是魔王军的残党。" },
+      { "speaker": "奎尔", "speakerId": "qual", "speakerPosition": "right", "text": "残党？不不不。我只是在等待——等待一个值得我认真对待的对手。" },
+      { "speaker": "", "text": "黑暗的魔力开始涌动——", "effect": "shake" }
+    ]
+  },
+  "after_qual": {
+    "id": "after_qual",
+    "background": "ruins",
+    "lines": [
+      { "speaker": "奎尔", "speakerId": "qual", "speakerPosition": "right", "text": "呵呵……果然，只有你能让我如此开心。" },
+      { "speaker": "芙莉蓮", "speakerId": "frieren", "speakerPosition": "left", "text": "……结束了。" },
+      { "speaker": "修塔尔克", "speakerId": "stark", "speakerPosition": "right", "text": "总算打赢了……刚才真的很危险啊。" },
+      { "speaker": "费伦", "speakerId": "fern", "speakerPosition": "right", "text": "师父，北方大陆已经安全了。下一步去哪里？" },
+      { "speaker": "芙莉蓮", "speakerId": "frieren", "speakerPosition": "left", "text": "继续向前走吧。旅途还很长呢。", "emotion": "smile" },
+      { "speaker": "", "text": "第二章完结。芙莉蓮一行的旅程仍在继续——", "effect": "fadeOut" }
+    ]
+  }
+}

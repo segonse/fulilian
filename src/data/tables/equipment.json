@@ -1,0 +1,103 @@
+{
+  "staff_basic": {
+    "id": "staff_basic", "name": "学徒法杖", "description": "普通的魔法杖",
+    "slot": "weapon", "icon": "🪄", "rarity": "common",
+    "statBonus": { "mag": 5 }, "maxEnhance": 10, "enhanceStatScale": 0.08, "price": 100
+  },
+  "staff_zoltraak": {
+    "id": "staff_zoltraak", "name": "Zoltraak 之杖", "description": "为施放一般攻击魔法而特制的法杖",
+    "slot": "weapon", "icon": "🪄", "rarity": "rare",
+    "statBonus": { "mag": 12, "spd": 3 }, "maxEnhance": 12, "enhanceStatScale": 0.1,
+    "restrictTo": ["frieren"], "price": 500
+  },
+  "staff_fern": {
+    "id": "staff_fern", "name": "费伦的魔杖", "description": "强化连续施法",
+    "slot": "weapon", "icon": "🪄", "rarity": "rare",
+    "statBonus": { "mag": 10, "crit": 5 }, "maxEnhance": 12, "enhanceStatScale": 0.1,
+    "restrictTo": ["fern"], "price": 500
+  },
+  "axe_iron": {
+    "id": "axe_iron", "name": "铁战斧", "description": "结实的铁制战斧",
+    "slot": "weapon", "icon": "🪓", "rarity": "common",
+    "statBonus": { "atk": 8 }, "maxEnhance": 10, "enhanceStatScale": 0.08,
+    "restrictTo": ["stark"], "price": 120
+  },
+  "axe_eisen": {
+    "id": "axe_eisen", "name": "艾泽尔的战斧", "description": "蕴含强大的力量",
+    "slot": "weapon", "icon": "🪓", "rarity": "epic",
+    "statBonus": { "atk": 20, "def": 5, "crit": 8 }, "maxEnhance": 15, "enhanceStatScale": 0.12,
+    "restrictTo": ["stark"], "price": 1200
+  },
+  "sword_himmel": {
+    "id": "sword_himmel", "name": "勇者之剑", "description": "辛美尔使用的圣剑",
+    "slot": "weapon", "icon": "⚔️", "rarity": "legendary",
+    "statBonus": { "atk": 18, "mag": 8, "spd": 5 }, "maxEnhance": 15, "enhanceStatScale": 0.15,
+    "restrictTo": ["himmel"], "price": 1800
+  },
+  "staff_heiter": {
+    "id": "staff_heiter", "name": "圣典之杖", "description": "海塔的治愈法杖",
+    "slot": "weapon", "icon": "🪄", "rarity": "rare",
+    "statBonus": { "mag": 8, "maxMp": 15 }, "maxEnhance": 12, "enhanceStatScale": 0.1,
+    "restrictTo": ["heiter"], "price": 500
+  },
+  "axe_eisen_old": {
+    "id": "axe_eisen_old", "name": "矮人战锤", "description": "艾泽尔年轻时的武器",
+    "slot": "weapon", "icon": "🔨", "rarity": "epic",
+    "statBonus": { "atk": 15, "def": 10 }, "maxEnhance": 15, "enhanceStatScale": 0.12,
+    "restrictTo": ["eisen"], "price": 1000
+  },
+  "staff_serie": {
+    "id": "staff_serie", "name": "太古魔杖", "description": "赛莉耶千年传承的魔杖",
+    "slot": "weapon", "icon": "🪄", "rarity": "legendary",
+    "statBonus": { "mag": 25, "maxMp": 20, "crit": 5 }, "maxEnhance": 15, "enhanceStatScale": 0.15,
+    "restrictTo": ["serie"], "price": 2500
+  },
+  "robe_basic": {
+    "id": "robe_basic", "name": "旅行法袍", "description": "朴素但实用",
+    "slot": "armor", "icon": "🧥", "rarity": "common",
+    "statBonus": { "def": 3, "mdf": 5 }, "maxEnhance": 10, "enhanceStatScale": 0.08, "price": 80
+  },
+  "armor_plate": {
+    "id": "armor_plate", "name": "板甲", "description": "极高的物理防御",
+    "slot": "armor", "icon": "🛡️", "rarity": "rare",
+    "statBonus": { "def": 15, "maxHp": 30 }, "maxEnhance": 12, "enhanceStatScale": 0.1,
+    "restrictTo": ["stark", "eisen", "himmel"], "price": 600
+  },
+  "robe_mage": {
+    "id": "robe_mage", "name": "贤者之袍", "description": "增强魔力和魔法防御",
+    "slot": "armor", "icon": "🧥", "rarity": "epic",
+    "statBonus": { "mdf": 12, "mag": 8, "maxMp": 15 }, "maxEnhance": 15, "enhanceStatScale": 0.12, "price": 800
+  },
+  "armor_holy": {
+    "id": "armor_holy", "name": "圣衣", "description": "神圣光芒护身",
+    "slot": "armor", "icon": "🧥", "rarity": "rare",
+    "statBonus": { "def": 8, "mdf": 8, "maxHp": 20 }, "maxEnhance": 12, "enhanceStatScale": 0.1,
+    "restrictTo": ["heiter"], "price": 600
+  },
+  "ring_mana": {
+    "id": "ring_mana", "name": "魔力戒指", "description": "增加魔力上限",
+    "slot": "accessory", "icon": "💍", "rarity": "common",
+    "statBonus": { "maxMp": 10 }, "maxEnhance": 10, "enhanceStatScale": 0.08, "price": 150
+  },
+  "amulet_crit": {
+    "id": "amulet_crit", "name": "会心护符", "description": "提升暴击率",
+    "slot": "accessory", "icon": "📿", "rarity": "rare",
+    "statBonus": { "crit": 10, "critDmg": 0.2 }, "maxEnhance": 12, "enhanceStatScale": 0.1, "price": 400
+  },
+  "pendant_himmel": {
+    "id": "pendant_himmel", "name": "勇者的吊坠", "description": "全属性提升",
+    "slot": "accessory", "icon": "✨", "rarity": "legendary",
+    "statBonus": { "maxHp": 20, "atk": 5, "mag": 5, "def": 5, "mdf": 5, "spd": 3 },
+    "maxEnhance": 15, "enhanceStatScale": 0.15, "price": 2000
+  },
+  "ring_speed": {
+    "id": "ring_speed", "name": "疾风戒", "description": "提升行动速度",
+    "slot": "accessory", "icon": "💍", "rarity": "rare",
+    "statBonus": { "spd": 8 }, "maxEnhance": 12, "enhanceStatScale": 0.1, "price": 350
+  },
+  "amulet_hp": {
+    "id": "amulet_hp", "name": "生命护符", "description": "大幅增加HP上限",
+    "slot": "accessory", "icon": "📿", "rarity": "common",
+    "statBonus": { "maxHp": 40 }, "maxEnhance": 10, "enhanceStatScale": 0.08, "price": 200
+  }
+}

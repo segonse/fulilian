@@ -1,8 +1,8 @@
 // 编队与阵型系统 — 前后排位置、多预设编队、阵型效果
-import { SaveManager } from '../core/SaveManager';
-import { CharacterSystem } from './CharacterSystem';
-import type { SaveTeamPreset } from '../core/SaveManager';
-import type { FormationRow } from '../data/types.new';
+import { SaveManager } from "../core/SaveManager";
+import { CharacterSystem } from "./CharacterSystem";
+import type { SaveTeamPreset } from "../core/SaveManager";
+import type { FormationRow } from "../data/types.new";
 
 // ===== 编队配置 =====
 
@@ -10,21 +10,30 @@ const MAX_TEAM_SIZE = 5;
 const MAX_PRESETS = 5;
 
 // 阵型位置效果
-const FORMATION_EFFECTS: Record<FormationRow, Partial<{
-  atkMult: number;
-  defMult: number;
-  spdMult: number;
-  targetPriority: number;  // 被攻击优先级权重
-}>> = {
+export const FORMATION_EFFECTS: Record<
+  FormationRow,
+  Partial<{
+    atkMult: number;
+    magMult: number;
+    defMult: number;
+    hpMult: number;
+    spdMult: number;
+    targetPriority: number; // 被攻击优先级权重
+  }>
+> = {
   front: {
     atkMult: 1.0,
-    defMult: 1.1,     // 前排防御+10%
+    magMult: 1.0,
+    defMult: 1.15, // 前排防御+15%
+    hpMult: 1.1, // 前排HP+10%
     spdMult: 1.0,
-    targetPriority: 2, // 前排更容易被攻击
+    targetPriority: 3, // 前排更容易被攻击
   },
   back: {
-    atkMult: 1.05,     // 后排攻击+5%（远程优势）
-    defMult: 0.9,      // 后排防御-10%（若被打到）
+    atkMult: 1.05, // 后排物理+5%
+    magMult: 1.1, // 后排魔法+10%
+    defMult: 0.85, // 后排防御-15%
+    hpMult: 1.0,
     spdMult: 1.0,
     targetPriority: 1,
   },
@@ -33,7 +42,6 @@ const FORMATION_EFFECTS: Record<FormationRow, Partial<{
 // ===== TeamSystem =====
 
 class TeamSystemClass {
-
   // ===== 当前编队操作 =====
 
   // 获取当前激活的编队预设
@@ -47,7 +55,7 @@ class TeamSystemClass {
   getActiveTeamIds(): string[] {
     const preset = this.getActivePreset();
     if (!preset) return [];
-    return preset.members.map(m => m.charId);
+    return preset.members.map((m) => m.charId);
   }
 
   // 获取当前编队的角色及其位置
@@ -106,7 +114,11 @@ class TeamSystemClass {
   // ===== 成员管理 =====
 
   // 添加角色到编队
-  addMember(presetIndex: number, charId: string, position: FormationRow = 'back'): boolean {
+  addMember(
+    presetIndex: number,
+    charId: string,
+    position: FormationRow = "back",
+  ): boolean {
     const save = SaveManager.data;
     if (!save) return false;
     const preset = save.teamPresets[presetIndex];
@@ -119,7 +131,7 @@ class TeamSystemClass {
     if (!CharacterSystem.isUnlocked(charId)) return false;
 
     // 检查是否已在编队中
-    if (preset.members.some(m => m.charId === charId)) return false;
+    if (preset.members.some((m) => m.charId === charId)) return false;
 
     preset.members.push({ charId, position });
     return true;
@@ -132,7 +144,7 @@ class TeamSystemClass {
     const preset = save.teamPresets[presetIndex];
     if (!preset) return false;
 
-    const idx = preset.members.findIndex(m => m.charId === charId);
+    const idx = preset.members.findIndex((m) => m.charId === charId);
     if (idx < 0) return false;
 
     preset.members.splice(idx, 1);
@@ -146,21 +158,25 @@ class TeamSystemClass {
     const preset = save.teamPresets[presetIndex];
     if (!preset) return null;
 
-    const member = preset.members.find(m => m.charId === charId);
+    const member = preset.members.find((m) => m.charId === charId);
     if (!member) return null;
 
-    member.position = member.position === 'front' ? 'back' : 'front';
+    member.position = member.position === "front" ? "back" : "front";
     return member.position;
   }
 
   // 设置角色位置
-  setPosition(presetIndex: number, charId: string, position: FormationRow): boolean {
+  setPosition(
+    presetIndex: number,
+    charId: string,
+    position: FormationRow,
+  ): boolean {
     const save = SaveManager.data;
     if (!save) return false;
     const preset = save.teamPresets[presetIndex];
     if (!preset) return false;
 
-    const member = preset.members.find(m => m.charId === charId);
+    const member = preset.members.find((m) => m.charId === charId);
     if (!member) return false;
 
     member.position = position;
@@ -174,8 +190,8 @@ class TeamSystemClass {
     const preset = save.teamPresets[presetIndex];
     if (!preset) return false;
 
-    const idxA = preset.members.findIndex(m => m.charId === charIdA);
-    const idxB = preset.members.findIndex(m => m.charId === charIdB);
+    const idxA = preset.members.findIndex((m) => m.charId === charIdA);
+    const idxB = preset.members.findIndex((m) => m.charId === charIdB);
     if (idxA < 0 || idxB < 0) return false;
 
     // 交换位置顺序
@@ -185,18 +201,59 @@ class TeamSystemClass {
     return true;
   }
 
+  // 在同排内调整顺序（上移/下移）
+  reorderInRow(
+    presetIndex: number,
+    charId: string,
+    direction: "up" | "down",
+  ): boolean {
+    const save = SaveManager.data;
+    if (!save) return false;
+    const preset = save.teamPresets[presetIndex];
+    if (!preset) return false;
+
+    const member = preset.members.find((m) => m.charId === charId);
+    if (!member) return false;
+
+    // 找出同排所有成员在 members 数组中的索引
+    const sameRowIndices = preset.members
+      .map((m, idx) => ({ m, idx }))
+      .filter((e) => e.m.position === member.position)
+      .map((e) => e.idx);
+
+    const posInRow = sameRowIndices.indexOf(
+      preset.members.findIndex((m) => m.charId === charId),
+    );
+    if (posInRow < 0) return false;
+
+    const targetPosInRow = direction === "up" ? posInRow - 1 : posInRow + 1;
+    if (targetPosInRow < 0 || targetPosInRow >= sameRowIndices.length)
+      return false;
+
+    // 交换 members 数组中的实际位置
+    const idxA = sameRowIndices[posInRow];
+    const idxB = sameRowIndices[targetPosInRow];
+    const temp = preset.members[idxA];
+    preset.members[idxA] = preset.members[idxB];
+    preset.members[idxB] = temp;
+    return true;
+  }
+
   // ===== 阵型效果 =====
 
   // 获取某位置的属性调整
-  getFormationEffect(position: FormationRow): typeof FORMATION_EFFECTS['front'] {
+  getFormationEffect(
+    position: FormationRow,
+  ): (typeof FORMATION_EFFECTS)["front"] {
     return FORMATION_EFFECTS[position];
   }
 
   // 获取编队总战力
   getTeamPower(presetIndex?: number): number {
-    const preset = presetIndex !== undefined
-      ? SaveManager.data?.teamPresets[presetIndex]
-      : this.getActivePreset();
+    const preset =
+      presetIndex !== undefined
+        ? SaveManager.data?.teamPresets[presetIndex]
+        : this.getActivePreset();
     if (!preset) return 0;
 
     let total = 0;
@@ -208,15 +265,16 @@ class TeamSystemClass {
 
   // 获取编队中前排/后排的角色数量
   getRowCounts(presetIndex?: number): { front: number; back: number } {
-    const preset = presetIndex !== undefined
-      ? SaveManager.data?.teamPresets[presetIndex]
-      : this.getActivePreset();
+    const preset =
+      presetIndex !== undefined
+        ? SaveManager.data?.teamPresets[presetIndex]
+        : this.getActivePreset();
     if (!preset) return { front: 0, back: 0 };
 
     let front = 0;
     let back = 0;
     for (const m of preset.members) {
-      if (m.position === 'front') front++;
+      if (m.position === "front") front++;
       else back++;
     }
     return { front, back };
@@ -226,18 +284,20 @@ class TeamSystemClass {
 
   // 检查编队是否合法（至少1人）
   isPresetValid(presetIndex?: number): boolean {
-    const preset = presetIndex !== undefined
-      ? SaveManager.data?.teamPresets[presetIndex]
-      : this.getActivePreset();
+    const preset =
+      presetIndex !== undefined
+        ? SaveManager.data?.teamPresets[presetIndex]
+        : this.getActivePreset();
     if (!preset) return false;
     return preset.members.length > 0 && preset.members.length <= MAX_TEAM_SIZE;
   }
 
   // 是否有空位
   hasEmptySlot(presetIndex?: number): boolean {
-    const preset = presetIndex !== undefined
-      ? SaveManager.data?.teamPresets[presetIndex]
-      : this.getActivePreset();
+    const preset =
+      presetIndex !== undefined
+        ? SaveManager.data?.teamPresets[presetIndex]
+        : this.getActivePreset();
     if (!preset) return true;
     return preset.members.length < MAX_TEAM_SIZE;
   }
@@ -253,12 +313,13 @@ class TeamSystemClass {
     const all = CharacterSystem.getAllUnlockedCharacters();
     const top = all.slice(0, count);
 
-    preset.members = top.map(info => ({
+    preset.members = top.map((info) => ({
       charId: info.def.id,
       // 坦克/战士放前排，法师/治疗放后排
-      position: (info.def.role === 'tank' || info.def.role === 'attacker')
-        ? 'front' as FormationRow
-        : 'back' as FormationRow,
+      position:
+        info.def.role === "tank" || info.def.role === "attacker"
+          ? ("front" as FormationRow)
+          : ("back" as FormationRow),
     }));
 
     return true;

@@ -1,12 +1,12 @@
 // 战斗结算画面 — 胜利/失败、经验/金币/掉落展示
-import { Container, Graphics, Text } from 'pixi.js';
-import gsap from 'gsap';
-import type { GameScene } from '../core/SceneManager.new';
-import { GameApp } from '../core/GameApp';
-import { Theme } from '../ui/theme/Theme';
+import { Container, Graphics, Text } from "pixi.js";
+import gsap from "gsap";
+import type { GameScene } from "../core/SceneManager";
+import { GameApp } from "../core/GameApp";
+import { Theme } from "../ui/theme/Theme";
 
 interface BattleResultData {
-  result: 'victory' | 'defeat';
+  result: "victory" | "defeat";
   stageId: string;
   exp?: number;
   gold?: number;
@@ -16,12 +16,13 @@ interface BattleResultData {
 }
 
 export class ResultScreen implements GameScene {
-  name = 'result';
+  name = "result";
   container = new Container();
 
   async init(): Promise<void> {
     const { width: W, height: H } = GameApp.instance;
-    const data: BattleResultData = (GameApp.instance as any)._lastBattleResult ?? { result: 'defeat', stageId: '' };
+    const data: BattleResultData = (GameApp.instance as any)
+      ._lastBattleResult ?? { result: "defeat", stageId: "" };
 
     // 背景
     const bg = new Graphics();
@@ -29,10 +30,10 @@ export class ResultScreen implements GameScene {
     bg.fill({ color: Theme.colors.bg });
     this.container.addChild(bg);
 
-    const isVictory = data.result === 'victory';
+    const isVictory = data.result === "victory";
 
     // 结果标题
-    const titleText = isVictory ? '🎉 战斗胜利！' : '💔 战斗失败...';
+    const titleText = isVictory ? "🎉 战斗胜利！" : "💔 战斗失败...";
     const titleColor = isVictory ? Theme.colors.energy : Theme.colors.danger;
 
     const title = new Text({
@@ -52,7 +53,12 @@ export class ResultScreen implements GameScene {
     this.container.addChild(title);
 
     gsap.to(title, { alpha: 1, duration: 0.6, ease: Theme.ease.out });
-    gsap.to(title.scale, { x: 1, y: 1, duration: 0.6, ease: Theme.ease.bounce });
+    gsap.to(title.scale, {
+      x: 1,
+      y: 1,
+      duration: 0.6,
+      ease: Theme.ease.bounce,
+    });
 
     if (isVictory && data.exp !== undefined) {
       // 奖励面板
@@ -63,7 +69,11 @@ export class ResultScreen implements GameScene {
       panelBg.roundRect(W * 0.15, 0, W * 0.7, 240, 12);
       panelBg.fill({ color: Theme.colors.surface, alpha: 0.8 });
       panelBg.roundRect(W * 0.15, 0, W * 0.7, 240, 12);
-      panelBg.stroke({ color: Theme.colors.surfaceBorder, width: 1, alpha: 0.5 });
+      panelBg.stroke({
+        color: Theme.colors.surfaceBorder,
+        width: 1,
+        alpha: 0.5,
+      });
       panel.addChild(panelBg);
 
       let lineY = 20;
@@ -71,7 +81,11 @@ export class ResultScreen implements GameScene {
       // 关卡信息
       const stageText = new Text({
         text: `关卡: ${data.stageId}`,
-        style: { fontFamily: Theme.fonts.body, fontSize: 14, fill: Theme.colors.textDim },
+        style: {
+          fontFamily: Theme.fonts.body,
+          fontSize: 14,
+          fill: Theme.colors.textDim,
+        },
       });
       stageText.x = W * 0.2;
       stageText.y = lineY;
@@ -89,7 +103,11 @@ export class ResultScreen implements GameScene {
       // 经验
       const expText = new Text({
         text: `✨ 经验  +${data.exp}`,
-        style: { fontFamily: Theme.fonts.body, fontSize: 16, fill: Theme.colors.exp },
+        style: {
+          fontFamily: Theme.fonts.body,
+          fontSize: 16,
+          fill: Theme.colors.exp,
+        },
       });
       expText.x = W * 0.2;
       expText.y = lineY;
@@ -99,7 +117,11 @@ export class ResultScreen implements GameScene {
       // 金币
       const goldText = new Text({
         text: `💰 金币  +${data.gold}`,
-        style: { fontFamily: Theme.fonts.body, fontSize: 16, fill: Theme.colors.gold },
+        style: {
+          fontFamily: Theme.fonts.body,
+          fontSize: 16,
+          fill: Theme.colors.gold,
+        },
       });
       goldText.x = W * 0.2;
       goldText.y = lineY;
@@ -110,7 +132,11 @@ export class ResultScreen implements GameScene {
       if (data.isFirstClear && data.firstClearDiamonds) {
         const fcText = new Text({
           text: `💎 首通奖励  +${data.firstClearDiamonds} 钻石`,
-          style: { fontFamily: Theme.fonts.body, fontSize: 16, fill: Theme.colors.info },
+          style: {
+            fontFamily: Theme.fonts.body,
+            fontSize: 16,
+            fill: Theme.colors.info,
+          },
         });
         fcText.x = W * 0.2;
         fcText.y = lineY;
@@ -120,12 +146,16 @@ export class ResultScreen implements GameScene {
 
       // 升级信息
       if (data.expResults) {
-        const levelUps = data.expResults.filter(r => r.leveledUp);
+        const levelUps = data.expResults.filter((r) => r.leveledUp);
         if (levelUps.length > 0) {
           lineY += 10;
           const lvText = new Text({
-            text: `🎉 ${levelUps.map(r => `${r.id} → Lv.${r.newLevel}`).join('、')} 升级了！`,
-            style: { fontFamily: Theme.fonts.body, fontSize: 14, fill: Theme.colors.success },
+            text: `🎉 ${levelUps.map((r) => `${r.id} → Lv.${r.newLevel}`).join("、")} 升级了！`,
+            style: {
+              fontFamily: Theme.fonts.body,
+              fontSize: 14,
+              fill: Theme.colors.success,
+            },
           });
           lvText.x = W * 0.2;
           lvText.y = lineY;
@@ -135,7 +165,12 @@ export class ResultScreen implements GameScene {
 
       panel.alpha = 0;
       this.container.addChild(panel);
-      gsap.to(panel, { alpha: 1, duration: 0.5, delay: 0.3, ease: Theme.ease.out });
+      gsap.to(panel, {
+        alpha: 1,
+        duration: 0.5,
+        delay: 0.3,
+        ease: Theme.ease.out,
+      });
     }
 
     // 底部按钮
@@ -143,21 +178,33 @@ export class ResultScreen implements GameScene {
 
     if (isVictory) {
       // 返回地图
-      this._createBtn('返回地图', W * 0.35, btnY, async () => {
-        await GameApp.instance.scenes.switchTo('map', { type: 'fade', duration: 0.3 });
+      this._createBtn("返回地图", W * 0.35, btnY, async () => {
+        await GameApp.instance.scenes.switchTo("map", {
+          type: "fade",
+          duration: 0.3,
+        });
       });
       // 返回大厅
-      this._createBtn('返回大厅', W * 0.65, btnY, async () => {
-        await GameApp.instance.scenes.switchTo('lobby', { type: 'fade', duration: 0.3 });
+      this._createBtn("返回大厅", W * 0.65, btnY, async () => {
+        await GameApp.instance.scenes.switchTo("lobby", {
+          type: "fade",
+          duration: 0.3,
+        });
       });
     } else {
       // 重新挑战
-      this._createBtn('重新挑战', W * 0.35, btnY, async () => {
-        await GameApp.instance.scenes.switchTo('battle', { type: 'fade', duration: 0.4 });
+      this._createBtn("重新挑战", W * 0.35, btnY, async () => {
+        await GameApp.instance.scenes.switchTo("battle", {
+          type: "fade",
+          duration: 0.4,
+        });
       });
       // 返回大厅
-      this._createBtn('返回大厅', W * 0.65, btnY, async () => {
-        await GameApp.instance.scenes.switchTo('lobby', { type: 'fade', duration: 0.3 });
+      this._createBtn("返回大厅", W * 0.65, btnY, async () => {
+        await GameApp.instance.scenes.switchTo("lobby", {
+          type: "fade",
+          duration: 0.3,
+        });
       });
     }
   }
@@ -169,7 +216,12 @@ export class ResultScreen implements GameScene {
     this.container = new Container();
   }
 
-  private _createBtn(label: string, x: number, y: number, onClick: () => void): void {
+  private _createBtn(
+    label: string,
+    x: number,
+    y: number,
+    onClick: () => void,
+  ): void {
     const btnW = 160;
     const btnH = 44;
     const btn = new Container();
@@ -188,11 +240,15 @@ export class ResultScreen implements GameScene {
     txt.anchor.set(0.5);
     btn.addChild(txt);
 
-    btn.eventMode = 'static';
-    btn.cursor = 'pointer';
-    btn.on('pointerover', () => gsap.to(btn.scale, { x: 1.05, y: 1.05, duration: 0.15 }));
-    btn.on('pointerout', () => gsap.to(btn.scale, { x: 1, y: 1, duration: 0.15 }));
-    btn.on('pointertap', onClick);
+    btn.eventMode = "static";
+    btn.cursor = "pointer";
+    btn.on("pointerover", () =>
+      gsap.to(btn.scale, { x: 1.05, y: 1.05, duration: 0.15 }),
+    );
+    btn.on("pointerout", () =>
+      gsap.to(btn.scale, { x: 1, y: 1, duration: 0.15 }),
+    );
+    btn.on("pointertap", onClick);
 
     btn.alpha = 0;
     gsap.to(btn, { alpha: 1, duration: 0.4, delay: 0.6, ease: Theme.ease.out });

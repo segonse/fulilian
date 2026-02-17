@@ -7,7 +7,7 @@ import {
   RenderTexture,
   type Application,
 } from "pixi.js";
-import type { CharacterVisual } from "../data/types";
+import type { CharacterVisual } from "../data/types.new";
 
 // =====================================================================
 // 角色占位图生成 — 绘制更精细的角色轮廓

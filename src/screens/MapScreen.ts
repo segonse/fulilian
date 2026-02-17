@@ -1,16 +1,16 @@
 // 章节地图 — 关卡选择、难度标识、首通标记
-import { Container, Graphics, Text } from 'pixi.js';
-import gsap from 'gsap';
-import type { GameScene } from '../core/SceneManager.new';
-import { GameApp } from '../core/GameApp';
-import { SaveManager } from '../core/SaveManager';
-import { DataManager } from '../data/DataManager';
-import { EconomySystem } from '../systems/EconomySystem';
-import { Theme } from '../ui/theme/Theme';
-import type { StageDef, ChapterDef } from '../data/types.new';
+import { Container, Graphics, Text } from "pixi.js";
+import gsap from "gsap";
+import type { GameScene } from "../core/SceneManager";
+import { GameApp } from "../core/GameApp";
+import { SaveManager } from "../core/SaveManager";
+import { DataManager } from "../data/DataManager";
+import { EconomySystem } from "../systems/EconomySystem";
+import { Theme } from "../ui/theme/Theme";
+import type { StageDef, ChapterDef } from "../data/types.new";
 
 export class MapScreen implements GameScene {
-  name = 'map';
+  name = "map";
   container = new Container();
 
   private _currentChapterIdx = 0;
@@ -63,8 +63,12 @@ export class MapScreen implements GameScene {
     this.container.addChild(bar);
 
     const title = new Text({
-      text: '冒险地图',
-      style: { fontFamily: Theme.fonts.body, fontSize: 18, fill: Theme.colors.textPrimary },
+      text: "冒险地图",
+      style: {
+        fontFamily: Theme.fonts.body,
+        fontSize: 18,
+        fill: Theme.colors.textPrimary,
+      },
     });
     title.anchor.set(0.5, 0.5);
     title.x = W / 2;
@@ -74,7 +78,11 @@ export class MapScreen implements GameScene {
     // 体力
     const stamina = new Text({
       text: `⚡ ${EconomySystem.getStamina()}/${EconomySystem.getMaxStamina()}`,
-      style: { fontFamily: Theme.fonts.body, fontSize: 13, fill: Theme.colors.energy },
+      style: {
+        fontFamily: Theme.fonts.body,
+        fontSize: 13,
+        fill: Theme.colors.energy,
+      },
     });
     stamina.x = W - 120;
     stamina.y = 14;
@@ -100,7 +108,10 @@ export class MapScreen implements GameScene {
       const isActive = i === this._currentChapterIdx;
       const bg = new Graphics();
       bg.roundRect(0, 0, tabW, 32, 6);
-      bg.fill({ color: isActive ? Theme.colors.primary : Theme.colors.surface, alpha: isActive ? 0.8 : 0.5 });
+      bg.fill({
+        color: isActive ? Theme.colors.primary : Theme.colors.surface,
+        alpha: isActive ? 0.8 : 0.5,
+      });
       if (isActive) {
         bg.roundRect(0, 0, tabW, 32, 6);
         bg.stroke({ color: Theme.colors.primaryLight, width: 1, alpha: 0.6 });
@@ -109,16 +120,20 @@ export class MapScreen implements GameScene {
 
       const label = new Text({
         text: ch.name,
-        style: { fontFamily: Theme.fonts.body, fontSize: 12, fill: isActive ? 0xffffff : Theme.colors.textDim },
+        style: {
+          fontFamily: Theme.fonts.body,
+          fontSize: 12,
+          fill: isActive ? 0xffffff : Theme.colors.textDim,
+        },
       });
       label.anchor.set(0.5);
       label.x = tabW / 2;
       label.y = 16;
       tab.addChild(label);
 
-      tab.eventMode = 'static';
-      tab.cursor = 'pointer';
-      tab.on('pointertap', () => {
+      tab.eventMode = "static";
+      tab.cursor = "pointer";
+      tab.on("pointertap", () => {
         if (i === this._currentChapterIdx) return;
         this._currentChapterIdx = i;
         this._rebuildContent();
@@ -159,14 +174,16 @@ export class MapScreen implements GameScene {
       const col = i % cols;
       const row = Math.floor(i / cols);
       // 蛇形排列：奇数行反向
-      const actualCol = row % 2 === 0 ? col : (cols - 1 - col);
+      const actualCol = row % 2 === 0 ? col : cols - 1 - col;
 
       const nx = gapX + actualCol * (nodeW + gapX);
       const ny = row * (nodeH + gapY) + 10;
       nodePositions.push({ x: nx + nodeW / 2, y: ny + nodeH / 2 });
 
       const isCleared = clearedSet.has(stage.id);
-      const isLocked = stage.prerequisite ? !clearedSet.has(stage.prerequisite) : false;
+      const isLocked = stage.prerequisite
+        ? !clearedSet.has(stage.prerequisite)
+        : false;
       const canPlay = !isLocked;
 
       // 关卡节点
@@ -195,7 +212,11 @@ export class MapScreen implements GameScene {
       // 关卡编号
       const stageNum = new Text({
         text: stage.id,
-        style: { fontFamily: Theme.fonts.body, fontSize: 10, fill: Theme.colors.textMuted },
+        style: {
+          fontFamily: Theme.fonts.body,
+          fontSize: 10,
+          fill: Theme.colors.textMuted,
+        },
       });
       stageNum.x = 8;
       stageNum.y = 4;
@@ -203,7 +224,7 @@ export class MapScreen implements GameScene {
 
       // 关卡名
       const stageName = new Text({
-        text: isLocked ? '🔒 ???' : stage.name,
+        text: isLocked ? "🔒 ???" : stage.name,
         style: {
           fontFamily: Theme.fonts.body,
           fontSize: 14,
@@ -219,7 +240,11 @@ export class MapScreen implements GameScene {
       if (!isLocked) {
         const info = new Text({
           text: `⚡${stage.staminaCost}  Lv.${stage.recommendedLevel}`,
-          style: { fontFamily: Theme.fonts.body, fontSize: 10, fill: Theme.colors.textDim },
+          style: {
+            fontFamily: Theme.fonts.body,
+            fontSize: 10,
+            fill: Theme.colors.textDim,
+          },
         });
         info.anchor.set(0.5, 0);
         info.x = nodeW / 2;
@@ -229,7 +254,11 @@ export class MapScreen implements GameScene {
         // 奖励预览
         const rewardText = new Text({
           text: `💰${stage.rewards.gold}  ✨${stage.rewards.exp}exp`,
-          style: { fontFamily: Theme.fonts.body, fontSize: 10, fill: Theme.colors.gold },
+          style: {
+            fontFamily: Theme.fonts.body,
+            fontSize: 10,
+            fill: Theme.colors.gold,
+          },
         });
         rewardText.anchor.set(0.5, 0);
         rewardText.x = nodeW / 2;
@@ -240,7 +269,7 @@ export class MapScreen implements GameScene {
       // 已通关标记
       if (isCleared) {
         const check = new Text({
-          text: '✅',
+          text: "✅",
           style: { fontSize: 16 },
         });
         check.x = nodeW - 24;
@@ -250,20 +279,25 @@ export class MapScreen implements GameScene {
 
       // 交互
       if (canPlay) {
-        node.eventMode = 'static';
-        node.cursor = 'pointer';
-        node.on('pointerover', () => {
+        node.eventMode = "static";
+        node.cursor = "pointer";
+        node.on("pointerover", () => {
           gsap.to(node.scale, { x: 1.05, y: 1.05, duration: 0.15 });
         });
-        node.on('pointerout', () => {
+        node.on("pointerout", () => {
           gsap.to(node.scale, { x: 1, y: 1, duration: 0.15 });
         });
-        node.on('pointertap', () => this._selectStage(stage));
+        node.on("pointertap", () => this._selectStage(stage));
       }
 
       // 入场动画
       node.alpha = 0;
-      gsap.to(node, { alpha: 1, duration: 0.3, delay: 0.1 + i * 0.06, ease: Theme.ease.out });
+      gsap.to(node, {
+        alpha: 1,
+        duration: 0.3,
+        delay: 0.1 + i * 0.06,
+        ease: Theme.ease.out,
+      });
 
       listContainer.addChild(node);
     });
@@ -275,7 +309,11 @@ export class MapScreen implements GameScene {
       pathLine.moveTo(prev.x, prev.y);
       pathLine.lineTo(curr.x, curr.y);
     }
-    pathLine.stroke({ color: Theme.colors.surfaceBorder, width: 2, alpha: 0.3 });
+    pathLine.stroke({
+      color: Theme.colors.surfaceBorder,
+      width: 2,
+      alpha: 0.3,
+    });
     listContainer.addChildAt(pathLine, 0);
 
     this.container.addChild(listContainer);
@@ -294,17 +332,24 @@ export class MapScreen implements GameScene {
     btn.addChild(bg);
 
     const txt = new Text({
-      text: '← 返回',
-      style: { fontFamily: Theme.fonts.body, fontSize: 12, fill: Theme.colors.textDim },
+      text: "← 返回",
+      style: {
+        fontFamily: Theme.fonts.body,
+        fontSize: 12,
+        fill: Theme.colors.textDim,
+      },
     });
     txt.x = 8;
     txt.y = 6;
     btn.addChild(txt);
 
-    btn.eventMode = 'static';
-    btn.cursor = 'pointer';
-    btn.on('pointertap', async () => {
-      await GameApp.instance.scenes.switchTo('lobby', { type: 'slide_right', duration: 0.3 });
+    btn.eventMode = "static";
+    btn.cursor = "pointer";
+    btn.on("pointertap", async () => {
+      await GameApp.instance.scenes.switchTo("lobby", {
+        type: "slide_right",
+        duration: 0.3,
+      });
     });
 
     this.container.addChild(btn);
@@ -315,7 +360,7 @@ export class MapScreen implements GameScene {
   private async _selectStage(stage: StageDef): Promise<void> {
     // 检查体力
     if (!EconomySystem.canAffordStamina(stage.staminaCost)) {
-      console.warn('体力不足！');
+      console.warn("体力不足！");
       // TODO: 弹出对话框
       return;
     }
@@ -323,8 +368,27 @@ export class MapScreen implements GameScene {
     // 记录选中关卡
     GameApp.instance.selectedStageId = stage.id;
 
-    // 进入战斗
-    await GameApp.instance.scenes.switchTo('battle', { type: 'fade', duration: 0.4 });
+    // 如果有战前对话，先播放对话再进入战斗
+    if ((stage as any).dialogueBefore) {
+      (GameApp.instance as any)._dialogueConfig = {
+        scriptId: (stage as any).dialogueBefore,
+        onComplete: async () => {
+          await GameApp.instance.scenes.switchTo("battle", {
+            type: "fade",
+            duration: 0.4,
+          });
+        },
+      };
+      await GameApp.instance.scenes.switchTo("dialogue", {
+        type: "fade",
+        duration: 0.4,
+      });
+    } else {
+      await GameApp.instance.scenes.switchTo("battle", {
+        type: "fade",
+        duration: 0.4,
+      });
+    }
   }
 
   // ===== 重建内容（切换章节时） =====
@@ -332,7 +396,7 @@ export class MapScreen implements GameScene {
   private _rebuildContent(): void {
     // 简单方案：销毁重建整个场景
     const children = [...this.container.children];
-    children.forEach(c => c.destroy({ children: true }));
+    children.forEach((c) => c.destroy({ children: true }));
     this.container.removeChildren();
     this.init();
   }
